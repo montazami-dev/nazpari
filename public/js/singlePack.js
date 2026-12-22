@@ -1,4 +1,5 @@
-localPacks = JSON.parse(localStorage.getItem('packs') || '[]')
+
+localPacks = JSON.parse(localStorage.getItem('nazpariPacks') || '[]')
 addPackToCartBtn = document.querySelector('.addPackToCartBtn')
 
 if (addPackToCartBtn && Array.isArray(localPacks) && localPacks.length) {
@@ -10,10 +11,10 @@ if (addPackToCartBtn && Array.isArray(localPacks) && localPacks.length) {
             renderPackQuantityControl(addPackToCartBtn, cartItem)
         } else {
             addPackToCartBtn.innerHTML = `
-            <div class="w-full p-2 h-full transition-all duration-300 hover:bg-(--green-btn) group cursor-pointer bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl" data-pack-id="${packId}">
-                <button onclick="setPackCount(this)" class="w-1/3 transition-all duration-300 text-(--primary-text-color) group-hover:text-white flex justify-center items-center text-lg font-bold cursor-pointer" data-state="+">+</button>
-                <input type="number" class="w-1/3 transition-all duration-300 text-(--primary-text-color) group-hover:text-white text-sm text-center outline-none in-fa" readonly value="${cartItem.quantity}">
-                <button onclick="setPackCount(this)" class="w-1/3 transition-all duration-300 text-(--primary-text-color) group-hover:text-white flex justify-center items-center text-lg font-bold cursor-pointer" data-state="-">-</button>
+            <div class="w-full h-full flex gap-2 group items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300" data-pack-id="${packId}">
+                <button onclick="setPackCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white cursor-pointer" data-state="+">+</button>
+                <input type="number" class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa" readonly value="${cartItem.quantity}">
+                <button onclick="setPackCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer" data-state="-">-</button>
             </div>`
         }
     }

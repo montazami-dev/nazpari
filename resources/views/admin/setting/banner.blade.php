@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | ایجاد محصول')
+@section('title', 'نازپری | ایجاد محصول')
 @section('content')
 <div class="max-w-4xl mx-auto">
 

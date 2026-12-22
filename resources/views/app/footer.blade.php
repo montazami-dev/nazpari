@@ -1,4 +1,4 @@
-<footer class="w-full mt-20 flex justify-center items-start py-6 bg-[#1E3F34]" style="box-shadow:0 0 22px 2px #e2e2e2;">
+<footer class="w-full mt-20 flex justify-center items-start py-6 bg-gradient-to-l from-[#e9d9f1] via-[#c4d6f5] to-[#b4cbf1]" style="box-shadow:0 0 22px 2px #e2e2e2;">
     <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-between items-start">
         <div class="w-full flex flex-col md:flex-row gap-5">
             <div class="w-full md:w-2/3 h-full flex flex-col sm:flex-row gap-5 justify-between items-start">
@@ -10,11 +10,11 @@
                     <img src="{{ asset('storage/'.(isset($setting['logo']) ? $setting['logo'] : 'default.png')) }}" alt="" class="w-full max-w-36 h-auto max-h-auto">
 
                     <div class="flex flex-col gap-2 items-center text-xs lg:text-sm xl:text-md text-center">
-                        <span class="text-lg text-white font-bold">
+                        <span class="text-lg text-[#344568] font-bold">
                             {{ $setting['footerBrandName'] }}
                         </span>
 
-                        <p class="text-gray-300">
+                        <p class="text-[#596985]">
                             {{ $setting['footerBrandDescription'] }}
                         </p>
                     </div>
@@ -27,23 +27,23 @@
                 <div class="sm:w-1/2 w-full h-full flex flex-col gap-3 justify-start items-start">
                     <div class="flex w-full h-full">
                         <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
-                            <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerServicesTitle'] }}</h5>
+                            <h5 class="xl:text-2xl lg:text-xl font-bold text-[#344568]">{{ $setting['footerServicesTitle'] }}</h5>
                             <div
-                                class="w-full flex flex-col gap-2 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
+                                class="w-full flex flex-col gap-2 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#52627F]">
                                 @foreach ($setting['footerServices'] as $service)
-                                <a href="{{ $service->url }}" class="hover:text-white transition duration-300 cursor-pointer">{{ $service->title }}</a>
+                                <a href="{{ $service->url }}" class="hover:text-[#C05A91] transition duration-300 cursor-pointer">{{ $service->title }}</a>
                                 @endforeach
 
 
                             </div>
                         </div>
                         <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
-                            <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerCategoriesTitle'] }}</h5>
+                            <h5 class="xl:text-2xl lg:text-xl font-bold text-[#344568]">{{ $setting['footerCategoriesTitle'] }}</h5>
                             <div
-                                class="w-full flex flex-col gap-1 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
+                                class="w-full flex flex-col gap-1 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#52627F]">
                                 @foreach ($setting['footerCategories'] as $category)
                                 <a href="{{ $category->url }}"
-                                    class="hover:text-white transition duration-300 cursor-pointer">{{ $category->title }}</a>
+                                    class="hover:text-[#C05A91] transition duration-300 cursor-pointer">{{ $category->title }}</a>
                                 @endforeach
                             </div>
                         </div>
@@ -55,48 +55,48 @@
             <!-- news -->
             <div class="w-full md:w-1/3 h-full flex flex-col justify-center items-start">
                 <div class="flex flex-col gap-3 justify-center items-start">
-                    <h5 class="xl:text-2xl lg:text-xl text-white font-bold">{{ $setting['footerAboutTitle'] }}</h5>
-                    <div class="flex flex-col gap-2 items-start text-xs lg:text-sm xl:text-md">
+                    <h5 class="xl:text-2xl lg:text-xl text-[#344568] font-bold">{{ $setting['footerAboutTitle'] }}</h5>
+                    <div class="flex flex-col gap-2 items-start text-xs lg:text-sm xl:text-md text-[#596985]">
                         <div class="flex justify-center items-center gap-2">
                             <div>
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-                                    class="lg:size-4 size-3 fill-green-700">
+                                    class="lg:size-4 size-3 fill-[#647FAF]">
                                     <path
                                         d="M375.8 275.2c-16.4-7-35.4-2.4-46.7 11.4l-33.2 40.6c-46-26.7-84.4-65.1-111.1-111.1L225.3 183c13.8-11.3 18.5-30.3 11.4-46.7l-48-112C181.2 6.7 162.3-3.1 143.6 .9l-112 24C13.2 28.8 0 45.1 0 64v0C0 295.2 175.2 485.6 400.1 509.5c9.8 1 19.6 1.8 29.6 2.2c0 0 0 0 0 0c0 0 .1 0 .1 0c6.1 .2 12.1 .4 18.2 .4l0 0c18.9 0 35.2-13.2 39.1-31.6l24-112c4-18.7-5.8-37.6-23.4-45.1l-112-48zM441.5 464C225.8 460.5 51.5 286.2 48.1 70.5l99.2-21.3 43 100.4L154.4 179c-18.2 14.9-22.9 40.8-11.1 61.2c30.9 53.3 75.3 97.7 128.6 128.6c20.4 11.8 46.3 7.1 61.2-11.1l29.4-35.9 100.4 43L441.5 464zM48 64v0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0s0 0 0 0">
                                     </path>
                                 </svg>
                             </div>
-                            <span class="font-bold text-white">{{ $setting['footerPhone'] }}</span>
+                            <span class="font-bold text-[#344568]">{{ $setting['footerPhone'] }}</span>
                         </div>
                         <div class="flex justify-center items-center gap-2">
                             <div>
                                 <svg viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg"
-                                    class="lg:size-4 size-3 fill-green-700">
+                                    class="lg:size-4 size-3 fill-[#647FAF]">
                                     <path
                                         d="M1664 1504v-768q-32 36-69 66-268 206-426 338-51 43-83 67t-86.5 48.5-102.5 24.5h-2q-48 0-102.5-24.5t-86.5-48.5-83-67q-158-132-426-338-37-30-69-66v768q0 13 9.5 22.5t22.5 9.5h1472q13 0 22.5-9.5t9.5-22.5zm0-1051v-24.5l-.5-13-3-12.5-5.5-9-9-7.5-14-2.5h-1472q-13 0-22.5 9.5t-9.5 22.5q0 168 147 284 193 152 401 317 6 5 35 29.5t46 37.5 44.5 31.5 50.5 27.5 43 9h2q20 0 43-9t50.5-27.5 44.5-31.5 46-37.5 35-29.5q208-165 401-317 54-43 100.5-115.5t46.5-131.5zm128-37v1088q0 66-47 113t-113 47h-1472q-66 0-113-47t-47-113v-1088q0-66 47-113t113-47h1472q66 0 113 47t47 113z">
                                     </path>
                                 </svg>
                             </div>
-                            <span class=" font-bold text-white">{{ $setting['footerEmail'] }}</span>
+                            <span class=" font-bold text-[#344568]">{{ $setting['footerEmail'] }}</span>
                         </div>
                         <div class="flex justify-center items-center gap-2">
                             <div>
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
-                                    class="lg:size-4 size-3 fill-green-700">
+                                    class="lg:size-4 size-3 fill-[#647FAF]">
                                     <path
                                         d="M336 192c0-79.5-64.5-144-144-144S48 112.5 48 192c0 16.3 7.7 42 24.7 75.4c16.4 32.2 38.8 66.4 62.1 98.3c20.3 27.9 40.7 53.3 57.2 73.1c16.5-19.8 36.9-45.2 57.2-73.1c23.2-31.9 45.6-66.2 62.1-98.3C328.3 234 336 208.3 336 192zm48 0c0 83.1-105.6 219-160.2 283.6C204.8 498.1 192 512 192 512s-12.8-13.9-31.8-36.4C105.6 411 0 275.1 0 192C0 86 86 0 192 0S384 86 384 192zm-160 0a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm-112 0a80 80 0 1 1 160 0 80 80 0 1 1 -160 0z">
                                     </path>
                                 </svg>
                             </div>
-                            <span class=" font-bold text-white">{{ $setting['footerAddress'] }}</span>
+                            <span class=" font-bold text-[#344568]">{{ $setting['footerAddress'] }}</span>
                         </div>
                     </div>
                 </div>
                 <!-- social_network_svg -->
                 <div class="w-full py-6 flex items-center justify-center gap-5 lg:gap-10">
                     <a href="{{ $setting['footerInstagram'] }}"
-                        class="p-2 rounded-full bg-[var(--background)] border border-green-700 flex justify-center items-center cursor-pointer scale transition_root">
-                        <svg class="sm:size-5 size-4 fill-green-700" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        class="p-2 rounded-full bg-white/70 border border-[#A9BCE0] flex justify-center items-center cursor-pointer scale transition_root">
+                        <svg class="sm:size-5 size-4" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint0_radial_87_7153)"/>
                             <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint1_radial_87_7153)"/>
                             <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint2_radial_87_7153)"/>
@@ -124,9 +124,9 @@
                         </svg>
                     </a>
                     <a href="{{ $setting['footerTelegram'] }}"
-                        class="p-2 rounded-full bg-[var(--background)] border border-green-700 flex justify-center items-center cursor-pointer scale transition_root">
+                        class="p-2 rounded-full bg-white/70 border border-[#A9BCE0] flex justify-center items-center cursor-pointer scale transition_root">
 
-                        <svg class="sm:size-5 size-4 fill-green-700" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg class="sm:size-5 size-4" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="16" cy="16" r="14" fill="url(#paint0_linear_87_7225)"/>
                             <path d="M22.9866 10.2088C23.1112 9.40332 22.3454 8.76755 21.6292 9.082L7.36482 15.3448C6.85123 15.5703 6.8888 16.3483 7.42147 16.5179L10.3631 17.4547C10.9246 17.6335 11.5325 17.541 12.0228 17.2023L18.655 12.6203C18.855 12.4821 19.073 12.7665 18.9021 12.9426L14.1281 17.8646C13.665 18.3421 13.7569 19.1512 14.314 19.5005L19.659 22.8523C20.2585 23.2282 21.0297 22.8506 21.1418 22.1261L22.9866 10.2088Z" fill="white"/>
                             <defs>
@@ -138,7 +138,7 @@
                         </svg>
                     </a>
                     <a href="{{ $setting['footerRubika'] }}"
-                        class="p-2 rounded-full bg-[var(--background)] border border-green-700 flex justify-center items-center cursor-pointer scale transition_root">
+                        class="p-2 rounded-full bg-white/70 border border-[#A9BCE0] flex justify-center items-center cursor-pointer scale transition_root">
                         <svg id="Layer_1"
                             class="w-5 h-5"
                             data-name="Layer 1" 
@@ -168,7 +168,7 @@
                         </svg>
                     </a>
                     <a href="{{ $setting['footerBale'] }}"
-                        class="w-10 h-10 shrink-0 rounded-full bg-[var(--background)] border border-green-700 flex justify-center items-center cursor-pointer scale transition_root">
+                        class="w-10 h-10 shrink-0 rounded-full bg-white/70 border border-[#A9BCE0] flex justify-center items-center cursor-pointer scale transition_root">
                         
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5" viewBox="0 0 1000 1000">
                         <path
@@ -187,7 +187,7 @@
 
                     </a>
                     <a href="{{ $setting['footerEitaa'] }}"
-                        class="p-2 rounded-full bg-[var(--background)] border border-green-700 flex justify-center items-center cursor-pointer scale transition_root">
+                        class="p-2 rounded-full bg-white/70 border border-[#A9BCE0] flex justify-center items-center cursor-pointer scale transition_root">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3584.55 3673.6">
                             <g id="Isolation_Mode" data-name="Isolation Mode">
                                 <path d="M1071.43,2.75H2607.66C3171,2.75,3631.82,462.91,3631.82,1026.2v493.93c-505,227-1014.43,1348.12-1756.93,1104.51-61.16,43.46-202.11,222.55-212,358.43-257.11-34.24-553.52-328.88-517.95-646.62C717,2026.91,1070.39,1455.5,1409.74,1225.51c727.32-492.94,1737.05-69,1175.39,283.45-341.52,214.31-1071.84,355.88-995.91-170.24-200.34,57.78-328.58,431.34-87.37,626-223.45,219.53-180.49,623.07,58.36,755.57,241.56-625.87,1082.31-544.08,1422-1291.2,255.57-562-123.34-1202.37-880.91-1104C1529.56,399.34,993.64,881.63,725.62,1453.64,453.68,2034,494.15,2811.15,1052.55,3202.82c657.15,460.92,1356.78,34.13,1780.52-523.68,249.77-328.78,468-693,798.75-903.37v875.72c0,563.28-460.88,1024.86-1024.16,1024.86H1071.43c-563.29,0-1024.16-460.87-1024.16-1024.16V1026.9C47.27,463.61,508.14,2.74,1071.43,2.74Z" transform="translate(-47.27 -2.74)" fill="#ee7f22" fill-rule="evenodd"/>
@@ -200,31 +200,10 @@
             </div>
             <!-- news -->
         </div>
-        
-        <!-- Support & Purchase -->
-        <div class="w-full flex flex-col items-center justify-center gap-2 py-3 text-center">
 
-            <p class="text-sm text-gray-300">
-                پشتیبانی:
-                <a href="tel:09038649953" dir="ltr"
-                class="font-bold text-white hover:text-green-300 transition">
-                    09038649953
-                </a>
-            </p>
-
-            <p class="text-sm text-gray-300">
-                ارتباط با مشاوران و خرید:
-                <a href="tel:09373924987" dir="ltr"
-                class="font-bold text-white hover:text-green-300 transition">
-                    09373924987
-                </a>
-            </p>
-
-        </div>
-
-        <div class="w-full pt-4 border-t border-gray-400 flex flex-col gap-1 items-center justify-center">
-            <p class="xl:text-[15px] lg:text-[12px] text-[13px] text-gray-300"> طراحی و توسعه توسط شرکن اندیشه گران طراجان دیجیتال </p>
-            <span class="text-[17px] font-bold text-white">09147794595</span>
+        <div class="w-full pt-4 border-t border-[#8B9AB8]/40 flex flex-col gap-1 items-center justify-center">
+            <p class="xl:text-[15px] lg:text-[12px] text-[13px] text-[#65728D]"> طراحی و توسعه توسط مهندس محمد منتظمی </p>
+            <span class="text-[17px] font-bold text-[#344568]">09916822748</span>
         </div>
     </section>
 </footer>

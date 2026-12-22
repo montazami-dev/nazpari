@@ -1,9 +1,18 @@
 @extends('app.document')
-@section('title', 'شهرپشم | همه محصولات')
+@section('title', 'نازپری | ' . ($currentbrand->title ?? 'همه محصولات'))
 @section('content')
     <script src="{{ asset('js/filters.js') }}"></script>
     <main class="max-w-[1280px] mx-auto my-4 md:my-14 px-3 md:px-5 pt-12">
-        <div class="text-[#71717a] text-xs mb-[18px]">خانه / <b class="text-[#333]">جستجو</b></div>
+        <div class="text-[#71717a] text-xs mb-[18px]">
+            خانه /
+            <b class="text-[#333]">
+                @if(isset($currentbrand))
+                    محصولات برند {{ $currentbrand->title }}
+                @else
+                    جستجو
+                @endif
+            </b>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-[18px]">
             <div class="fixed w-full h-dvh bg-black/50 z-99 top-0 right-0 md:hidden invisible opacity-0 transition-all duration-300"
@@ -78,6 +87,31 @@
                                        data-filter="{{ $child->id }}">
                                 {{ $child->title }}
                             </label>
+                        @endforeach
+                    </div>
+                </section>
+
+                {{-- Brand Filter --}}
+                <section class="p-[18px] border-b border-[#e4e4e7]">
+                    <div class="font-bold text-sm mb-[15px]">برند</div>
+
+                    <div class="w-full max-h-[220px] overflow-y-auto space-y-3" id="brandTree">
+                        @foreach ($brands as $brand)
+                            <a href="{{ route('brand.relatedProducts', $brand->id) }}"
+                               class="flex items-center gap-2 text-[13px] text-[#52525b] hover:text-[#ef394e] transition-colors">
+                                <span class="flex w-[17px] h-[17px] shrink-0 items-center justify-center rounded-[4px] border
+                                    {{ isset($currentbrand) && $currentbrand->id == $brand->id
+                                        ? 'border-[#ef394e] bg-[#ef394e] text-white'
+                                        : 'border-[#d4d4d8] bg-white' }}">
+                                    @if (isset($currentbrand) && $currentbrand->id == $brand->id)
+                                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m5 12 4 4L19 6" />
+                                        </svg>
+                                    @endif
+                                </span>
+                                <span>{{ $brand->title }}</span>
+                            </a>
                         @endforeach
                     </div>
                 </section>

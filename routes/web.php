@@ -105,12 +105,12 @@ Route::group([
     Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
     Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
     Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);;
+    Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);
     Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
         return to_route('missing');
 
-    })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);;
-    Route::get('/show' , 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);;
+    })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/show' , 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);
     Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
 
     // Route::get('/show/{category}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
@@ -264,10 +264,15 @@ route::group([
     Route::get('/create','create')->name('create')->middleware(checkAccess::class . ':create_brand');
     Route::post('/store','store')->name('store')->middleware(checkAccess::class . ':create_brand');
     Route::get('/list','list')->name('list')->middleware(checkAccess::class . ':list_brand');
+    Route::get('/index','index')->name('index')->withoutMiddleware([AuthMiddleware::class]);
     Route::get('/single/{brand}','single')->name('single')->middleware(checkAccess::class . ':single_brand');
     Route::get('/edit/{brand}','edit')->name('edit')->middleware(checkAccess::class . ':edit_brand');
     Route::post('/update/{brand}','update')->name('update')->middleware(checkAccess::class . ':edit_brand');
     Route::get('/delete/{brand}','delete')->name('delete')->middleware(checkAccess::class . ':delete_brand');
+    Route::get('/relatedProducts/{brand}', 'relatedProducts')->missing(function () {
+        return to_route('missing');
+
+    })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);
 });
 Route::group([
     'prefix'=>'role',

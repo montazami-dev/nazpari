@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\classes\homeSetting;
-// use App\Models\brand;
+use App\Models\brand;
 use App\Models\category;
 use App\Models\category_product;
 use App\Models\package;
@@ -102,7 +102,6 @@ class ProductController extends Controller
             'title' => ['required', 'string', 'max:255'],
             // 'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
             'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
-            'writer' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'summary' => ['nullable', 'string'],
             // موجودی و قیمت
@@ -835,6 +834,7 @@ class ProductController extends Controller
         $categories = category::with('attributes')->get();
         return view('admin.product.create', [
             'categories' => $categories,
+            'brands' => brand::where('is_active',1)->get(),
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
         ]);
@@ -865,6 +865,7 @@ class ProductController extends Controller
             'count' => $request->count ?? 0,
             'weight' => $weight,
             'primary_price' => $request->primary_price ?? null,
+            'brand_id' => $request->brand_id ?? null,
             'secondary_price' => $request->secondary_price ?? null,
             'show_in_home' => $request->boolean('show_in_home'),
             'is_active' => $request->is_active ?? 0,
@@ -963,6 +964,7 @@ class ProductController extends Controller
         return view('admin.product.index', [
             'products' => $products,
             'categories' => $categories,
+            'brands' => brand::where('is_active',1)->get(),
             'setting' => $setting,
         ]);
     }
@@ -1028,6 +1030,7 @@ class ProductController extends Controller
                 'title' => $category->title,
             ])->values(),
             'catIds' => $product->categories->pluck('id'),
+            'brands' => brand::where('is_active',1)->get(),
             'categoriesData' => $this->buildCategoriesData($categories),
         ]);
     }
@@ -1068,8 +1071,8 @@ class ProductController extends Controller
         foreach ([
             'description',
             'summary',
-            'writer',
             'count',
+            'brand_id',
             'primary_price',
             'secondary_price',
         ] as $field) {

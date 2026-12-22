@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | همه محصولات')
+@section('title', 'نازپری | همه محصولات')
 @section('content')
 
     <style>
@@ -1653,6 +1653,41 @@
                                     </select>
                                 </div>
                                 @error('category_ids')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </section>
+
+                            {{-- انتخاب برند محصول --}}
+                            <section class="pf-card">
+                                <div class="pf-card-head">
+                                    <div>
+                                        <h3 class="pf-card-title">برند محصول</h3>
+                                        <p class="pf-card-desc">برند مرتبط با این محصول را انتخاب کنید.</p>
+                                    </div>
+                                </div>
+
+                                <div class="relative">
+                                    <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
+                                        <div class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                                            <span class="text-xs font-bold text-[#465F56]">انتخاب برند</span>
+                                            <span id="brand-result-count" class="text-[11px] text-[#87978F]">
+                                                {{ isset($brands) ? $brands->count() : 0 }} برند
+                                            </span>
+                                        </div>
+
+                                        <div id="brand-options" class="p-3">
+                                            <select name="brand_id" id="edit_brand_id">
+                                                @if($brands)
+                                                    @foreach ($brands as $brand)
+                                                        <option value="{{ $brand->id }}">{{ $brand->title }}</option>
+                                                    @endforeach
+                                                @endif
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @error('brand_id')
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </section>
@@ -3848,6 +3883,18 @@
                     if (data.categoriesData) window.CATEGORIES = data.categoriesData;
                     window.populateEditCategories(data.cats || []);
                     window.setEditCategorySelection(data.catIds || []);
+
+                    // انتخاب برند بر اساس brand_id ذخیره‌شده برای همین محصول
+                    const brandSelect = document.getElementById('edit_brand_id');
+                    if (brandSelect) {
+                        const savedBrandId = product.brand_id == null ? '' : String(product.brand_id);
+                        brandSelect.value = savedBrandId;
+
+                        // اگر شناسه ذخیره‌شده در فهرست برندهای فعلی نبود، گزینه‌ای انتخاب نشود.
+                        if (brandSelect.value !== savedBrandId) {
+                            brandSelect.value = '';
+                        }
+                    }
 
                     // ویژگی‌های عمومی؛ دقیقاً با کامپوننت استفاده‌شده در صفحه ایجاد محصول
                     if (window.AttributeCombo && typeof AttributeCombo.load === 'function') {

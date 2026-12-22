@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهر پشم | لیست سفارشات')
+@section('title', 'نازپری | لیست سفارشات')
 @section('content')
 
     <style>
@@ -582,10 +582,10 @@
 
                                 <div>
                                     <div class="text-lg sm:text-xl font-bold" style="color: var(--ecommerce-text);">
-                                        شهرپشم
+                                        نازپری
                                     </div>
                                     <div class="mt-1 sm:mt-2 text-[11px] sm:text-xs" style="color: var(--ecommerce-text-muted);">
-                                        فروشگاه لوازم پشمی
+                                        فروشگاه لوازم آرایشی
                                     </div>
                                 </div>
                             </div>
@@ -751,7 +751,7 @@
                                 از خرید شما سپاسگزاریم
                             </p>
                             <p class="mt-2 text-[10px] sm:text-xs" style="color: var(--ecommerce-text-muted);">
-                                شهرپشم | فروشگاه لوازم پشمی
+                                نازپری | فروشگاه لوازم آرایشی
                             </p>
                         </footer>
                     </div>

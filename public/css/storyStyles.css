@@ -6,7 +6,8 @@
 .main_story-card {
     display: flex;
     flex-direction: column;
-    min-width: 90px;
+    min-width: 100px;
+    min-width: 100px;
     text-align: center;
     justify-content: center;
     align-items: center;
@@ -16,22 +17,22 @@
 .main_story-card span {
     display: flex;
     flex-direction: column;
-    color: white;
+    color: black;
     font-size: 16px;
     margin-top: 8px;
 }
 
 .main_story-ring {
     display: flex;
-    width: 90px;
-    height: 90px;
+    width: 100px;
+    height: 100px;
     padding: 3px;
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, #F8C028, #F8C028);
-    box-shadow: #F8C028 0 0 5px 0;
+    background: linear-gradient(135deg, #FDB4D0, #FDB4D0);
+    box-shadow: #FDB4D0 0 0 5px 0;
 }
 
 .main_story-ring img {

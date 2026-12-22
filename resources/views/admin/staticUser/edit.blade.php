@@ -1,5 +1,6 @@
 @extends('admin.app.dashboard')
 
+@section('title','ویرایش رضایت مشتری')
 
 @section('content')
 

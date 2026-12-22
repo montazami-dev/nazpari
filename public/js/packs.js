@@ -75,7 +75,7 @@ function getPackBuilderPriceHtml(item) {
 
     if (primary > finalPrice && (hasThird || hasSecondary)) {
         return `<span class="inline-flex flex-wrap items-center gap-2">
-            <del class="text-xs text-slate-400">${formatPrice(primary)} تومان</del>
+            <del class="text-xs text-[#16306c]/50">${formatPrice(primary)} تومان</del>
             <strong class="text-emerald-700">${formatPrice(finalPrice)} تومان</strong>
         </span>`;
     }
@@ -129,12 +129,12 @@ function renderVariantLevels(features) {
         const wrapper = document.createElement('div');
 
         const label = document.createElement('label');
-        label.className = 'mb-2 block text-sm font-medium text-slate-700';
+        label.className = 'mb-2 block text-sm font-medium text-[#16306c]';
         label.textContent = feature.name;
 
         const select = document.createElement('select');
         select.className =
-            'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500';
+            'w-full rounded-xl border border-[#fdb4d0] bg-white px-4 py-3 text-sm outline-none focus:border-[#ec4899]';
 
         select.innerHTML = `
             <option value="">انتخاب ${escapeHtml(feature.name)}</option>
@@ -299,7 +299,7 @@ function renderSelectedItems() {
 
     if (!allItems.length) {
         selectedItemsList.innerHTML =
-            '<p class="text-slate-400 italic text-center py-4">هنوز محصولی انتخاب نشده است</p>';
+            '<p class="text-[#16306c]/50 italic text-center py-4">هنوز محصولی انتخاب نشده است</p>';
     } else {
         selectedItemsList.innerHTML = allItems.map(item => {
             const attributes = (item.attributes || [])
@@ -312,20 +312,20 @@ function renderSelectedItems() {
                 : (item.price <= 0 ? escapeHtml(getPackBuilderInquiryText()) : formatPrice(itemTotal) + ' تومان');
 
             return `
-                <div class="flex justify-between items-center gap-3 py-3 border-b border-slate-100 last:border-0">
+                <div class="flex justify-between items-center gap-3 py-3 border-b border-[#fde6f1] last:border-0">
 
                     <div class="min-w-0 flex-1">
-                        <div class="font-medium text-slate-700">
+                        <div class="font-medium text-[#16306c]">
                             ${escapeHtml(item.title)}
                         </div>
 
                         ${attributes ? `
-                            <div class="mt-1 text-xs text-slate-400">
+                            <div class="mt-1 text-xs text-[#16306c]/50">
                                 ${attributes}
                             </div>
                         ` : ''}
 
-                        <div class="mt-2 text-xs text-slate-500">
+                        <div class="mt-2 text-xs text-[#16306c]/60">
                             قیمت واحد: ${getPackBuilderPriceHtml(item)}
                         </div>
                     </div>
@@ -337,18 +337,18 @@ function renderSelectedItems() {
                             <button type="button"
                                 data-item-action="increase"
                                 data-item-key="${escapeHtml(item.key)}"
-                                class="w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-bold text-lg">
+                                class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#fde6f1] text-[#ec4899] hover:bg-[#fde6f1] font-bold text-lg">
                                 +
                             </button>
 
-                            <span class="w-8 text-center font-semibold text-slate-700">
+                            <span class="w-8 text-center font-semibold text-[#16306c]">
                                 ${item.quantity}
                             </span>
 
                             <button type="button"
                                 data-item-action="decrease"
                                 data-item-key="${escapeHtml(item.key)}"
-                                class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold text-lg">
+                                class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#f8f3fa] text-[#16306c]/80 hover:bg-[#fde6f1] font-bold text-lg">
                                 −
                             </button>
 
@@ -371,7 +371,7 @@ function renderSelectedItems() {
 
                         </div>
 
-                        <span class="font-medium text-indigo-600 text-sm">
+                        <span class="font-medium text-[#ec4899] text-sm">
                             ${itemTotalText}
                         </span>
 

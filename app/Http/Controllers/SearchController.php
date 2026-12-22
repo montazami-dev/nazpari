@@ -108,10 +108,16 @@ class SearchController extends Controller
         $keyword = $filters['keyword'] ?? '';
 
         $sortBy = $filters['sortBy'] ?? 'created_at';
-        $sortType = $filters['sortType'] ?? 'desc';
+        $sortType = ($filters['sortType'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
 
 
         // 3. دریافت پک‌ها
+        // فیلترهای برند و دسته‌بندی در ساختار فعلی این کنترلر فقط برای محصولات
+        // تعریف شده‌اند؛ هنگام فعال بودنشان پک‌ها نباید بدون تطبیق وارد نتایج شوند.
+        $hasProductTaxonomyFilter =
+            !empty($filters['category'] ?? []) ||
+            !empty($filters['brand'] ?? []);
+
         $packQuery = Pack::with('gallery');
 
 
@@ -124,7 +130,9 @@ class SearchController extends Controller
 
         }
 
-        $packs = $packQuery->get();
+        $packs = $hasProductTaxonomyFilter
+            ? collect()
+            : $packQuery->get();
 
 
         // 5. فیلتر کردن پک‌ها
@@ -250,8 +258,20 @@ class SearchController extends Controller
      */
     private function getFilteredProducts(array $filters): Collection
     {
-        $categoryIds = $filters['category'] ?? [];
-        $brand = $filters['brand'] ?? [];
+        // ورودی هر دو فیلتر همیشه به آرایه‌ای از شناسه‌های معتبر تبدیل می‌شود.
+        // هم ارسال یک شناسه و هم انتخاب چند شناسه پشتیبانی می‌شود.
+        $normalizeIds = static function ($value): array {
+            $values = is_array($value) ? $value : [$value];
+
+            return array_values(array_unique(array_filter(
+                array_map('intval', $values),
+                static fn ($id) => $id > 0
+            )));
+        };
+
+        $categoryIds = $normalizeIds($filters['category'] ?? []);
+        $brandIds = $normalizeIds($filters['brand'] ?? []);
+
         $exists = (int) ($filters['exists'] ?? 0);
         $hasDescount = (int) ($filters['hasDescount'] ?? 0);
         $fromPrice = $filters['fromPrice'] ?? 0;
@@ -266,29 +286,22 @@ class SearchController extends Controller
 
         $query = Product::with('media');
 
+        // چند دسته‌بندی: محصولی نمایش داده می‌شود که حداقل در یکی از
+        // دسته‌بندی‌های انتخاب‌شده عضو باشد.
         if (!empty($categoryIds)) {
-            $categoryIds = is_array($categoryIds) ? $categoryIds : [$categoryIds];
-            $categoryIds = array_values(array_filter($categoryIds, fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false));
-
-            if (!empty($categoryIds)) {
-                $query->whereHas('categories', function ($q) use ($categoryIds) {
-                    $q->whereIn('categories.id', $categoryIds);
-                });
-            }
+            $query->whereHas('categories', function ($q) use ($categoryIds) {
+                $q->whereIn('categories.id', $categoryIds);
+            });
         }
 
-        // فیلتر برند؛ هم انتخاب یک برند و هم انتخاب چند برند پشتیبانی می‌شود.
-        if (!empty($brand)) {
-            $brandIds = is_array($brand) ? $brand : [$brand];
-            $brandIds = array_values(array_unique(array_filter(
-                $brandIds,
-                fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false && (int) $id > 0
-            )));
-
-            if (!empty($brandIds)) {
-                $query->whereIn('products.brand_id', $brandIds);
-            }
+        // چند برند: محصول باید متعلق به یکی از برندهای انتخاب‌شده باشد.
+        if (!empty($brandIds)) {
+            $query->whereIn('products.brand_id', $brandIds);
         }
+
+        // در صورت انتخاب برند یا دسته‌بندی، پک‌ها در این کنترلر رابطه‌ی
+        // قابل اتکایی برای تطبیق با این فیلترها ندارند؛ بنابراین در ادامه
+        // از نتایج حذف می‌شوند تا آیتم نامرتبط نمایش داده نشود.
 
         if ($keyword !== '') {
             $query->where(function ($q) use ($keyword) {

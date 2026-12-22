@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | تنظیمات فوتر')
+@section('title', 'نازپری | تنظیمات فوتر')
 @section('content')
 
 <div id="successMessage"
@@ -102,7 +102,7 @@
                     <div class="md:col-span-2">
                         <input type="text" id="footerBrandName" name="footerBrandName"
                             value="{{ old('footerBrandName', $footerBrandName->meta_value ?? '') }}"
-                            placeholder="مثلا: کتاب فروشی طباطبایی"
+                            placeholder="مثلا: لوازم آرایشی نازپری"
                             class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                     <label for="footerBrandDescription" class="text-sm font-medium text-gray-700 md:pt-2.5">توضیح کوتاه</label>
                     <div class="md:col-span-2">
                         <textarea id="footerBrandDescription" name="footerBrandDescription" rows="3"
-                            placeholder="مثلا: با ما کتاب را جوری دیگر تجربه کنید"
+                            placeholder="مثلا: با ما زیبایی را جور دیگر تجربه کنید"
                             class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition resize-none">{{ old('footerBrandDescription', $footerBrandDescription->meta_value ?? '') }}</textarea>
                     </div>
                 </div>
@@ -300,7 +300,7 @@
                             </span>
                             <input type="text" id="footerPhone" name="footerPhone"
                                 value="{{ old('footerPhone', $footerPhone->meta_value ?? '') }}"
-                                placeholder="09371509497"
+                                placeholder="09916822748"
                                 class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none transition">
                         </div>
                     </div>
@@ -318,7 +318,7 @@
                             </span>
                             <input type="email" id="footerEmail" name="footerEmail"
                                 value="{{ old('footerEmail', $footerEmail->meta_value ?? '') }}"
-                                placeholder="shahkar@gmail.com" dir="ltr"
+                                placeholder="example@gmail.com" dir="ltr"
                                 class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none transition">
                         </div>
                     </div>
@@ -374,7 +374,7 @@
                         </span>
                         <input type="text" id="footerInstagram" name="footerInstagram"
                             value="{{ old('footerInstagram', $footerInstagram->meta_value ?? '') }}"
-                            placeholder="@username" dir="ltr"
+                            placeholder="username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-pink-500 focus:ring-4 focus:ring-pink-100 outline-none transition">
                     </div>
                 </div>
@@ -390,7 +390,7 @@
                         </span>
                         <input type="text" id="footerTelegram" name="footerTelegram"
                             value="{{ old('footerTelegram', $footerTelegram->meta_value ?? '') }}"
-                            placeholder="@username" dir="ltr"
+                            placeholder="username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
                     </div>
                 </div>
@@ -430,7 +430,7 @@
                         </span>
                         <input type="text" id="footerRubika" name="footerRubika"
                             value="{{ old('footerRubika', $footerRubika->meta_value ?? '') }}"
-                            placeholder="@username" dir="ltr"
+                            placeholder="username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-100 outline-none transition">
                     </div>
                 </div>
@@ -451,7 +451,7 @@
                         </span>
                         <input type="text" id="footerBale" name="footerBale"
                             value="{{ old('footerBale', $footerBale->meta_value ?? '') }}"
-                            placeholder="@username" dir="ltr"
+                            placeholder="username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
                     </div>
                 </div>
@@ -470,70 +470,12 @@
                         </span>
                         <input type="text" id="footerEitaa" name="footerEitaa"
                             value="{{ old('footerEitaa', $footerEitaa->meta_value ?? '') }}"
-                            placeholder="@username" dir="ltr"
+                            placeholder="username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition">
                     </div>
                 </div>
             </div>
         </div>
-
-
-        <!-- ==================== پایین فوتر ==================== -->
-        <!-- <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="border-b border-gray-100 bg-gradient-to-l from-gray-50 to-transparent px-6 py-4">
-                <h2 class="text-base md:text-lg font-semibold text-gray-800 flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </span>
-                    پایین فوتر — کپی‌رایت و اطلاعات طراح
-                </h2>
-            </div>
-
-            <div class="p-6 space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="footerCopyright" class="text-sm font-medium text-gray-700">متن کپی‌رایت</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="footerCopyright" name="footerCopyright"
-                            value="{{ old('footerCopyright', $footerCopyright->meta_value ?? '') }}"
-                            placeholder="© ۱۴۰۳ کتاب فروشی طباطبایی — تمامی حقوق محفوظ است."
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="footerDesignerText" class="text-sm font-medium text-gray-700">متن طراح</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="footerDesignerText" name="footerDesignerText"
-                            value="{{ old('footerDesignerText', $footerDesignerText->meta_value ?? '') }}"
-                            placeholder="طراحی و توسعه شرکت اندیشه گِران طراحان دیجیتال (قانوس)"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="footerDesignerPhone" class="text-sm font-medium text-gray-700">شماره تماس طراح</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="footerDesignerPhone" name="footerDesignerPhone"
-                            value="{{ old('footerDesignerPhone', $footerDesignerPhone->meta_value ?? '') }}"
-                            placeholder="09147794595"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="footerDesignerUrl" class="text-sm font-medium text-gray-700">لینک سایت طراح</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="footerDesignerUrl" name="footerDesignerUrl"
-                            value="{{ old('footerDesignerUrl', $footerDesignerUrl->meta_value ?? '') }}"
-                            placeholder="https://ghanous.com" dir="ltr"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
-                    </div>
-                </div>
-            </div>
-        </div> -->
 
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sticky bottom-4 z-20 backdrop-blur">
@@ -566,7 +508,7 @@
     //             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
     //             </svg>
-    //         </span>
+    //         </span>`
     //         <input type="text" placeholder="عنوان" data-field="title"
     //             class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
     //         <input type="text" placeholder="لینک" value="#" dir="ltr" data-field="url"
@@ -640,7 +582,7 @@
                 const categoryId = select.options[select.selectedIndex].dataset.id;
 
                 urlInput.value = categoryId
-                    ? `/category/relatedProducts/${categoryId}`
+                    ? `https://nazpari.ir/category/relatedProducts/${categoryId}`
                     : '#';
             }
 

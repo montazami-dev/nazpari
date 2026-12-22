@@ -1,6 +1,6 @@
 @extends('app.document')
 @section('title')
-شهرپشم | لیست پک ها
+نازپری | لیست پک ها
 @endsection
 @section('content')
 <section class="max-w-[1800px] w-11/12 mx-auto">

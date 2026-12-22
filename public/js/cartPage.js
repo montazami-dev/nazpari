@@ -17,8 +17,8 @@
         }
     };
 
-    const products = readArray('shahrpashProducts');
-    const packs = readArray('packs');
+    const products = readArray('nazpariProducts');
+    const packs = readArray('nazpariPacks');
 
     // تبدیل مقادیر به عدد
     const number = (value) => {
@@ -133,19 +133,19 @@
         }
 
         if (isFree) {
-            return `<div class="flex flex-col items-start gap-0.5">${originalPrice > 0 ? `<span class="text-xs text-gray-400 line-through in-fa">${formatPrice(originalPrice)}</span>` : ''}<span class="font-bold text-emerald-700 text-sm sm:text-base price">رایگان</span></div>`;
+            return `<div class="flex flex-col items-start gap-0.5">${originalPrice > 0 ? `<span class="text-xs text-[#16306c]/50 line-through in-fa">${formatPrice(originalPrice)}</span>` : ''}<span class="font-bold text-emerald-700 text-sm sm:text-base price">رایگان</span></div>`;
         }
 
         if (hasSpecialPrice && originalPrice > finalPrice) {
             return `
                 <div class=\"flex flex-col items-start gap-0.5\">
-                    <span class=\"text-xs text-gray-400 line-through in-fa\">${formatPrice(originalPrice)}</span>
-                    <span class=\"font-bold text-gray-800 text-sm sm:text-base in-fa price\">${formatPrice(finalPrice)}</span>
+                    <span class=\"text-xs text-[#16306c]/50 line-through in-fa\">${formatPrice(originalPrice)}</span>
+                    <span class=\"font-bold text-[#16306c] text-sm sm:text-base in-fa price\">${formatPrice(finalPrice)}</span>
                 </div>
             `;
         }
 
-        return `<p class=\"font-bold text-gray-800 text-sm sm:text-base in-fa price\">${formatPrice(finalPrice)}</p>`;
+        return `<p class=\"font-bold text-[#16306c] text-sm sm:text-base in-fa price\">${formatPrice(finalPrice)}</p>`;
     };
 
     // تصویر محصول
@@ -213,7 +213,7 @@
             if (name === 'رنگ') {
                 return `
                     <span
-                        class="inline-block size-5 shrink-0 rounded-full border border-gray-300"
+                        class="inline-block size-5 shrink-0 rounded-full border border-[#fdb4d0]"
                         style="background-color:${escapeHtml(value)}"
                         title="${escapeHtml(value)}">
                     </span>
@@ -281,9 +281,9 @@
         wrapper.dataset.cartKey = key;
 
         wrapper.innerHTML = `
-            <div class="bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-gray-100">
+            <div class="bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-[#fde6f1]">
 
-                <div class="w-16 h-20 sm:w-20 sm:h-24 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+                <div class="w-16 h-20 sm:w-20 sm:h-24 bg-gradient-to-br from-[#fde6f1] to-[#fdb4d0] rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
 
                     ${image
                 ? `<img src="${escapeHtml(getImagePath(image))}" class="size-full object-cover" alt="">`
@@ -295,24 +295,24 @@
                 <div class="flex-1 min-w-0">
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-bold text-gray-800 text-sm sm:text-base">
+                        <h3 class="font-bold text-[#16306c] text-sm sm:text-base">
                             ${escapeHtml(title)}
                         </h3>
                         ${hasThirdPrice(product) ? '<span class="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 border border-amber-200 px-2.5 py-1 text-[10px] font-extrabold text-amber-700 shadow-sm">★ قیمت ویژه</span>' : ''}
                     </div>
 
                     ${description
-                ? `<p class="text-xs text-gray-500 mt-0.5 mb-2">${escapeHtml(description)}</p>`
+                ? `<p class="text-xs text-[#16306c]/60 mt-0.5 mb-2">${escapeHtml(description)}</p>`
                 : ''
             }
 
                     ${featureHtml
-                ? `<div class="flex flex-wrap items-center gap-2 text-xs text-indigo-700 mb-3">${featureHtml}</div>`
+                ? `<div class="flex flex-wrap items-center gap-2 text-xs text-[#16306c] mb-3">${featureHtml}</div>`
                 : ''
             }
 
                     <div
-                        class="w-full lg:w-1/3 min-w-[130px] h-11 p-2 flex gap-2 justify-center items-center rounded-xl bg-[#07563D] hover:bg-[#0B3F2F] text-white transition-all duration-300 addToCartBtns"
+                        class="w-full lg:w-1/3 min-w-[130px] h-11 flex gap-2 items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300 addToCartBtns"
                         data-product-id="${escapeHtml(productId)}"
                         data-cart-key="${escapeHtml(key)}"
                         data-feature-value-id="${escapeHtml(product.feature_value_id || '')}"
@@ -326,7 +326,7 @@
                         <button
                             type="button"
                             onclick="setCount(this)"
-                            class="w-1/3 text-lg font-bold text-white flex justify-center items-center ${quantity >= stock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                            class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${quantity >= stock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
                             ${quantity >= stock ? 'disabled' : ''}
                             data-state="+">
                             +
@@ -334,7 +334,7 @@
 
                         <input
                             type="number"
-                            class="w-1/3 text-sm text-center outline-none bg-transparent text-white in-fa"
+                            class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa"
                             readonly
                             value="${quantity}"
                         >
@@ -342,7 +342,7 @@
                         <button
                             type="button"
                             onclick="setCount(this)"
-                            class="w-1/3 text-lg font-bold text-white flex justify-center items-center cursor-pointer"
+                            class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer"
                             data-state="-">
                             -
                         </button>
@@ -354,7 +354,7 @@
 
                     ${getPriceHtml(product)}
 
-                    <p class="text-xs text-gray-400">
+                    <p class="text-xs text-[#16306c]/50">
                         ${getPrice(product) <= 0 ? '' : 'تومان'}
                     </p>
 
@@ -402,9 +402,9 @@
         wrapper.dataset.packId = packId;
 
         wrapper.innerHTML = `
-            <div class="bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-gray-100">
+            <div class="bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-[#fde6f1]">
 
-                <div class="w-16 h-20 sm:w-20 sm:h-24 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+                <div class="w-16 h-20 sm:w-20 sm:h-24 bg-gradient-to-br from-[#fde6f1] to-[#fdb4d0] rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
 
                     ${image
                 ? `<img src="${escapeHtml(getImagePath(image))}" class="size-full object-cover" alt="">`
@@ -416,26 +416,26 @@
                 <div class="flex-1 min-w-0">
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-bold text-gray-800 text-sm sm:text-base">
+                        <h3 class="font-bold text-[#16306c] text-sm sm:text-base">
                             ${escapeHtml(title)}
                         </h3>
                         ${hasThirdPrice(pack) ? '<span class="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 border border-amber-200 px-2.5 py-1 text-[10px] font-extrabold text-amber-700 shadow-sm">★ ویژه</span>' : ''}
                     </div>
 
                     ${description
-                ? `<p class="text-xs text-gray-500 mt-0.5 mb-3">${escapeHtml(description)}</p>`
+                ? `<p class="text-xs text-[#16306c]/60 mt-0.5 mb-3">${escapeHtml(description)}</p>`
                 : ''
             }
 
                     <div
-                        class="w-full lg:w-1/3 min-w-[130px] h-11 p-2 flex gap-2 justify-center transition-all duration-300 bg-[#07563D] hover:bg-[#0B3F2F] text-white items-center rounded-xl addPackToCartBtn"
+                        class="w-full lg:w-1/3 min-w-[130px] h-11 flex gap-2 items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300 addPackToCartBtn"
                         data-pack-id="${escapeHtml(packId)}"
                     >
 
                         <button
                             type="button"
                             onclick="setPackCount(this)"
-                            class="w-1/3 text-lg font-bold transition-all duration-300 text-white flex justify-center items-center ${quantity >= stock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                            class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${quantity >= stock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
                             ${quantity >= stock ? 'disabled' : ''}
                             data-state="+">
                             +
@@ -443,7 +443,7 @@
 
                         <input
                             type="number"
-                            class="w-1/3 text-sm text-center outline-none bg-transparent transition-all duration-300 text-white in-fa"
+                            class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa"
                             readonly
                             value="${quantity}"
                         >
@@ -451,7 +451,7 @@
                         <button
                             type="button"
                             onclick="setPackCount(this)"
-                            class="w-1/3 text-lg font-bold transition-all duration-300 text-white flex justify-center items-center cursor-pointer"
+                            class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer"
                             data-state="-">
                             -
                         </button>
@@ -463,7 +463,7 @@
 
                     ${getPriceHtml(pack)}
 
-                    <p class="text-xs text-gray-400">
+                    <p class="text-xs text-[#16306c]/50">
                         ${getPrice(pack) <= 0 ? '' : 'تومان'}
                     </p>
 
@@ -513,7 +513,7 @@
         totalBlock.classList.add('hidden');
 
         cartItemsBlock.innerHTML = `
-            <div class="lg:col-span-2 bg-white rounded-2xl p-8 text-center text-gray-500">
+            <div class="lg:col-span-2 bg-white rounded-2xl p-8 text-center text-[#16306c]/60">
                 سبد خرید شما خالی است.
             </div>
         `;

@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title', 'شهر پشم | ایجاد محصول')
+@section('title', 'نازپری | ایجاد محصول')
 
 @section('content')
     <style>
@@ -1347,6 +1347,38 @@
                         @error('category_ids')
                             <span class="pf-error">{{ $message }}</span>
                         @enderror
+                    </section>
+                    {{-- BRAND --}}
+                    <section class="pf-card">
+                        <div class="pf-card-head">
+                            <h3 class="pf-card-title">برند محصول</h3>
+                        </div>
+                        <div class="relative">
+
+                            <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
+                                <div
+                                    class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                                    <span class="text-xs font-bold text-[#465F56]">همه برند ها</span>
+                                    <span id="category-result-count" class="text-[11px] text-[#87978F]">
+                                        {{ $brands->count() }} برند
+                                    </span>
+                                </div>
+                                <div id="brand-options" class="max-h-64 overflow-y-auto p-2">
+
+                                    {{-- min-h-8 --}}
+                                    <div id="selected-brand-chips" class="mb-3 flex flex-wrap gap-2"
+                                        aria-live="polite">
+                                    </div>
+                                    <select name="brand_id" id="">
+                                    @foreach ($brands as $brand)
+                                        <option value="{{$brand->id}}">{{$brand->title}}</option>
+                                    @endforeach
+
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>
                     </section>
 
                     <section class="pf-card">

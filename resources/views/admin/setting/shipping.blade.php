@@ -2,7 +2,7 @@
 @extends('admin.app.dashboard')
 
 @section('title')
-    شهرپشم | تنظیمات هزینه ارسال
+    نازپری | تنظیمات هزینه ارسال
 @endsection
 
 @section('content')

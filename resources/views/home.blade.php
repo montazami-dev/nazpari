@@ -1,6 +1,6 @@
 @extends('app.document')
 
-@section('title', 'فروشگاه شهرپشم')
+@section('title', 'فروشگاه نازپری')
 
 @section('content')
 <script>window.footerPhone = @json($setting['footerPhone'] ?? '');</script>
@@ -16,13 +16,13 @@
         class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
            w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
            flex items-center gap-3 px-4 py-3
-           rounded-2xl bg-white border border-emerald-100
+           rounded-2xl bg-white border border-[#fdb4d0]
            shadow-[0_10px_40px_rgba(0,0,0,0.10)]
            transition-all duration-500
            invisible opacity-0 -translate-y-4">
         {{-- <div
-            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
-                flex items-center justify-center text-emerald-600">
+            class="w-10 h-10 shrink-0 rounded-xl bg-[#fde6f1]
+                flex items-center justify-center text-[#ec4899]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -30,13 +30,13 @@
         </div> --}}
 
         <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-800 text-center" id="messageTitle"></p>
+            <p class="text-sm font-bold text-[#16306c] text-center" id="messageTitle"></p>
         </div>
 
         <button type="button"
             onclick="this.closest('#messageBox').classList.add('invisible','opacity-0','-translate-y-4')"
             class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
-               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+               text-[#16306c]/50 hover:bg-[#fde6f1] hover:text-[#16306c] transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -47,14 +47,14 @@
         class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
            w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
            flex items-center gap-3 px-4 py-3
-           rounded-2xl bg-white border border-emerald-100
+           rounded-2xl bg-white border border-[#fdb4d0]
            shadow-[0_10px_40px_rgba(0,0,0,0.10)]
            transition-all duration-500
            @if (!session('contactMessage')) invisible opacity-0 -translate-y-4 @endif">
 
         <div
-            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
-                flex items-center justify-center text-emerald-600">
+            class="w-10 h-10 shrink-0 rounded-xl bg-[#fde6f1]
+                flex items-center justify-center text-[#ec4899]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -62,7 +62,7 @@
         </div>
 
         <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-800">
+            <p class="text-sm font-bold text-[#16306c]">
                 {{ session('contactMessage') }}
             </p>
            
@@ -71,7 +71,7 @@
         <button type="button"
             onclick="this.closest('#contactMessage').classList.add('invisible','opacity-0','-translate-y-4')"
             class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
-               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+               text-[#16306c]/50 hover:bg-[#fde6f1] hover:text-[#16306c] transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -82,14 +82,14 @@
         class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
            w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
            flex items-center gap-3 px-4 py-3
-           rounded-2xl bg-white border border-emerald-100
+           rounded-2xl bg-white border border-[#fdb4d0]
            shadow-[0_10px_40px_rgba(0,0,0,0.10)]
            transition-all duration-500
            @if (!session('clearStorage')) invisible opacity-0 -translate-y-4 @endif">
 
         <div
-            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
-                flex items-center justify-center text-emerald-600">
+            class="w-10 h-10 shrink-0 rounded-xl bg-[#fde6f1]
+                flex items-center justify-center text-[#ec4899]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -97,10 +97,10 @@
         </div>
 
         <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-800">
+            <p class="text-sm font-bold text-[#16306c]">
                 سفارش با موفقیت ثبت شد
             </p>
-            <p class="text-xs text-gray-500 mt-1">
+            <p class="text-xs text-[#16306c]/60 mt-1">
                 سفارش شما با موفقیت در سیستم ثبت گردید.
             </p>
         </div>
@@ -108,7 +108,7 @@
         <button type="button"
             onclick="this.closest('#setOrderMessage').classList.add('invisible','opacity-0','-translate-y-4')"
             class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
-               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+               text-[#16306c]/50 hover:bg-[#fde6f1] hover:text-[#16306c] transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -120,14 +120,14 @@
         class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
            w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
            flex items-center gap-3 px-4 py-3
-           rounded-2xl bg-white border border-emerald-100
+           rounded-2xl bg-white border border-[#fdb4d0]
            shadow-[0_10px_40px_rgba(0,0,0,0.10)]
            transition-all duration-500
            @if (!session('success')) invisible opacity-0 -translate-y-4 @endif">
 
         <div
-            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
-                flex items-center justify-center text-emerald-600">
+            class="w-10 h-10 shrink-0 rounded-xl bg-[#fde6f1]
+                flex items-center justify-center text-[#ec4899]">
 
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
@@ -136,11 +136,11 @@
         </div>
 
         <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-gray-800">
+            <p class="text-sm font-bold text-[#16306c]">
                 عملیات موفقیت‌آمیز بود
             </p>
 
-            <p class="text-xs text-gray-500 mt-1">
+            <p class="text-xs text-[#16306c]/60 mt-1">
                 {{ session('success') }}
             </p>
         </div>
@@ -148,7 +148,7 @@
         <button type="button"
             onclick="this.closest('#passwordUpdate').classList.add('invisible','opacity-0','-translate-y-4')"
             class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
-               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+               text-[#16306c]/50 hover:bg-[#fde6f1] hover:text-[#16306c] transition">
 
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 stroke-width="2">
@@ -158,142 +158,117 @@
     </div>
 
 
-    <main class="w-full overflow-x-clip text-[#263C32]">
+    <main class="w-full overflow-x-clip text-[#16306c]">
 
-        <section class="relative isolate h-[calc(100svh-80px)] min-h-[550px] lg:min-h-0  bg-[#eae2d5]">
-
-            <!-- Background Image -->
-            <div class="absolute inset-0 -z-20">
-                <img src="{{ asset('storage/' . $setting['heroBanner']) }}" alt="محصولات پشمی شهر پشم"
-                    class="h-full w-full bg-contain bg-no-repeat bg-bottom hidden md:flex">
-            </div>
-            <div class="absolute inset-0 -z-20">
-                <img {{-- src="hero_mobile.png" --}} src="{{ asset('img/hero_mobile.png') }}" alt="محصولات پشمی شهر پشم"
-                    class="h-full w-full bg-contain bg-no-repeat bg-bottom flex md:hidden">
-            </div>
-
-            <!-- Gradient Overlay -->
-            <div class="absolute inset-0 -z-10 bg-gradient-to-l from-[#f8f1e7] via-[#f8f1e7]/50 via-5% to-transparent">
-            </div>
-
-            <!-- Decorative Elements -->
-            <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#d7b993]/20 blur-3xl"></div>
-            <div class="absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-[#d8c5a9]/30 blur-3xl"></div>
-
-            <!-- Content -->
-            <div
-                class="grid min-h-[650px] max-w-[1600px] grid-cols-1 justify-items-center lg:justify-items-start items-center px-6 py-20 lg:min-h-[730px] lg:grid-cols-2 lg:px-16">
-
-
-                <!-- Text Content -->
-                <div class="relative z-10 max-w-[620px] text-center col-span-1 lg:text-right">
-
-                    <div
-                        class="mb-7 inline-flex items-center gap-2 rounded-full border border-[#1b4035]/15 bg-white/60 px-5 py-2 text-xs font-bold text-[#1b4035] backdrop-blur-md">
-                        <span class="h-2 w-2 animate-pulse rounded-full bg-[#b98a5b]"></span>
-                        تجربه‌ای متفاوت از لطافت و آرامش
+        {{-- HERO SLIDER: ظاهر جدید نازپری؛ منطق فقط از اسلایدر app.js --}}
+        <section id="slider" aria-roledescription="carousel" aria-label="معرفی فروشگاه"
+            class="relative isolate h-[620px] touch-pan-y overflow-hidden bg-gradient-to-l from-[#e9d9f1] via-[#c4d6f5] to-[#b4cbf1] sm:h-[550px]">
+            <span class="pointer-events-none absolute right-[4%] top-28 h-4 w-7 rotate-45 rounded-[100%_0] bg-[#fdb4d0]"></span>
+            <span class="pointer-events-none absolute left-[60%] top-24 h-5 w-9 rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
+            <span class="pointer-events-none absolute left-[12%] top-[18%] h-3 w-6 -rotate-12 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
+            <span class="pointer-events-none absolute right-[18%] top-[35%] h-5 w-8 rotate-[65deg] rounded-[100%_0] bg-[#b4cbf1]/80"></span>
+            <span class="pointer-events-none absolute left-[42%] top-[48%] h-3 w-5 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/70"></span>
+            <span class="pointer-events-none absolute right-[8%] bottom-[22%] h-4 w-7 -rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
+            <span class="pointer-events-none absolute left-[22%] bottom-[15%] h-5 w-8 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
+            <span class="pointer-events-none absolute right-[38%] bottom-[12%] h-3 w-5 rotate-[25deg] rounded-[100%_0] bg-[#b4cbf1]/70"></span>
+            <span class="pointer-events-none absolute left-[75%] top-[12%] h-3 w-5 rotate-90 rounded-[100%_0] bg-[#fdb4d0]/60"></span>
+            <span class="pointer-events-none absolute left-[5%] bottom-[35%] h-4 w-7 rotate-12 rounded-[100%_0] bg-[#b4cbf1]/70"></span>
+            <article data-slide aria-label="اسلاید 1 از ۳"
+                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+                <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+                    <img src="{{ asset('img/banner/slide1.webp') }}" alt="عطر و ادکلن"
+                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+                </div>
+                <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+                    <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+                        <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                            رایحه‌ای که می‌ماند
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        </p>
+                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">عطر و ادکلن</h2>
+                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">امضای خوش‌بوی خودت را پیدا کن</p>
+                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+                           مشاهده محصول
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                        </a>
                     </div>
-                    @php
-                        $titleParts = explode('|', $setting['heroTitle']);
-                        $subTitleParts = explode('|', $setting['heroSubtitle']);
-                    @endphp
-                    <h1
-                        class="text-5xl font-black leading-[1.5] tracking-tight text-[#1b4035] sm:text-6xl lg:text-[76px] lg:leading-[1.45]">
-                        @foreach ($titleParts as $part)
-                            <span>{{ trim($part) }}</span>
-                        @endforeach
-                    </h1>
-
-                    <div class="mx-auto my-2 h-1 w-28 rounded-full bg-[#c99d72] lg:mx-0"></div>
-
-                    <p
-                        class="bg-[#b8cdbb]/30 rounded-md p-1 mx-auto max-w-lg text-base leading-9 text-[#343632] sm:text-lg lg:mx-0">
-                        @foreach ($subTitleParts as $part)
-                            <span>{{ trim($part) }}</span>
-                        @endforeach
-                    </p>
-
-
-
-                    <!-- Features -->
-                    <!-- <div class="mt-14 flex flex-wrap items-center justify-center gap-7 border-t border-[#1b4035]/10 pt-7 lg:justify-start lg:gap-8">
-
-                                    <div class="flex items-center gap-3">
-                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
-                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-5.1A11.5 11.5 0 0112 2.5a11.5 11.5 0 01-8.6 2.4c-.5 2.5-.8 5.3-.3 7.9.8 4.4 4 7.5 8.9 9.2 4.9-1.7 8.1-4.8 8.9-9.2.5-2.6.2-5.4-.3-7.9z"/>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-bold">ضمانت کیفیت</p>
-                                            <p class="mt-1 text-xs text-gray-500">تضمین اصالت کالا</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-center gap-3">
-                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
-                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h13v11H3zM16 11h3l3 4v3h-6z"/>
-                                                <circle cx="7.5" cy="19" r="2"/>
-                                                <circle cx="18.5" cy="19" r="2"/>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-bold">ارسال سریع</p>
-                                            <p class="mt-1 text-xs text-gray-500">ارسال به سراسر کشور</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-center gap-3">
-                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
-                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0116 0v4a2 2 0 01-2 2h-2v-6h4M4 12v6h4v-6H4z"/>
-                                                <path stroke-linecap="round" d="M12 22h2"/>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-bold">پشتیبانی حرفه‌ای</p>
-                                            <p class="mt-1 text-xs text-gray-500">همراه شما در خرید</p>
-                                        </div>
-                                    </div>
-
-                                </div> -->
-
-
                 </div>
-            </div>
-
-            <!-- Slider Controls -->
-            <div class="absolute bottom-8 left-8 hidden items-center gap-3 lg:flex">
-                <!-- Buttons -->
-                <div class="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                    <a href="{{ $setting['heroPrimaryButtonLink'] }}"
-                        class="group flex items-center gap-4 rounded-xl bg-[#1b4035] px-8 py-4 text-sm font-bold text-white shadow-xl shadow-[#1b4035]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#285747] hover:shadow-2xl">
-                        {{ $setting['heroPrimaryButton'] }}
-
-                        <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-2" fill="none"
-                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7 7-7-7 7-7" />
-                        </svg>
-                    </a>
-                    {{-- <a href="{{ $setting['heroSecondaryButtonLink'] }}"
-                           class="rounded-xl border border-[#1b4035]/25 bg-white/50 px-7 py-4 text-sm font-semibold text-[#1b4035] backdrop-blur-md transition-all duration-300 hover:bg-white">
-                            {{ $setting['heroSecondaryButton'] }}
-                        </a> --}}
+            </article>
+            <article data-slide aria-label="اسلاید ۲ از ۳"
+                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+                <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+                    <img src="{{ asset('img/banner/slide2.webp') }}" alt="عطر و ادکلن"
+                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
                 </div>
-            </div>
+                <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+                    <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+                        <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                            لوازم آرایشی
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        </p>
+                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">میکاپ و زیبایی</h2>
+                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">زیباییتو بسپر به نازپری</p>
+                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+                            دیدن محصول
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
 
+            <article data-slide aria-label="اسلاید ۳ از ۳"
+                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+                <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+                    <img src="{{ asset('img/banner/slide3.webp') }}" alt="هدیه‌های زیبایی"
+                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+                </div>
+                <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+                    <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+                        <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                            برای خودت یا عزیزانت
+                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        </p>
+                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">هدیه‌های دوست‌داشتنی</h2>
+                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">با نازپری، زیبایی هدیه بده</p>
+                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+                           مشاهده محصول
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <button type="button" data-prev aria-label="اسلاید قبلی"
+                class="absolute right-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" data-next aria-label="اسلاید بعدی"
+                class="absolute left-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <div data-dots class="absolute inset-x-0 bottom-7 z-10 flex justify-center gap-2"></div>
         </section>
 
 
 
 
         <!-- story start section -->
-{{--
         @if(count($main_stories)>0)
-            <div class="relative w-full bg-[#031522] md:pt-0 pt-5">
+            <div class='w-11/12 mx-auto flex justify-center mt-5'>
+                <div class="flex items-center gap-3 mb-5 sm:mb-6">
+                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
+                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#16306c]">
+                        استوری ها
+                    </h2>
+                    <span class=" w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
+                </div>
+            </div>
+            <div class="relative w-full md:pt-0 mb-6">
 
-                <div class="w-11/12  mx-auto flex gap-5 pt-10 max-lg:pt-5 max-lg:gap-3 items-center max-lg:justify-start rounded-[10px] overflow-x-auto [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-thumb]:bg-[#0E2E48] [&::-webkit-scrollbar-thumb]:rounded-full">
+                <div class="w-11/12 mx-auto flex gap-5 pt-10 max-lg:pt-5 max-lg:gap-3 items-center max-lg:justify-start rounded-[10px] overflow-x-auto [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-thumb]:bg-[#0E2E48] [&::-webkit-scrollbar-thumb]:rounded-full">
 
                 @foreach($main_stories as $main_story)
                 @if(count($main_story->story) >= 1)
@@ -302,7 +277,7 @@
                             <div class="main_story-ring">
                                 <img src="{{ asset('/storage/main_story/' . $main_story->img) }}" alt=" ">
                             </div>
-                            <span>{{$main_story->title}}</span>
+                            <span >{{$main_story->title}}</span>
                         </div>
                     </section>
                     
@@ -350,204 +325,72 @@
                 @endforeach
 
                 
-                </div>
+            </div>
+            </div>
         @endif
---}}
 
         <!-- story end section -->
 
 
 
-        {{-- ABOUT / WHY SHAHRPASHM --}}
-        <section id="about" class="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20">
 
-            {{-- Background --}}
-            <div class="absolute inset-0 -z-20 bg-[#FBF8F1]">
-                <img src="{{ asset('img/why-background.png') }}" alt=""
-                    class="w-full h-full object-cover object-center">
-            </div>
-
-            {{-- Soft Overlay --}}
-            <div class="absolute inset-0 -z-10 bg-[#FBF5EA]/20"></div>
-
-            <div class="w-[92%] max-w-[1440px] mx-auto">
-
-                {{-- Title --}}
-                <div class="text-center mb-8 sm:mb-12">
-
-                    <div class="flex items-center justify-center gap-4 sm:gap-6">
-
-                        <span class="w-12 sm:w-28 h-px bg-[#B5A58C]"></span>
-
-                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#174B35]">
-                            چرا شهرپشم؟
-                        </h2>
-
-                        <span class="w-12 sm:w-28 h-px bg-[#B5A58C]"></span>
-
-                    </div>
-
-                    <p class="text-xs sm:text-sm lg:text-base text-[#554C3E] mt-3">
-                        انتخابی مطمئن برای زندگی سالم‌تر و آرام‌تر
-                    </p>
-
-                </div>
-
-                {{-- Content --}}
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-12 items-center">
-
-
-                    {{-- Video --}}
-                    <div class="relative rounded-[28px] overflow-hidden shadow-xl">
-
-                        <video controls poster="{{ asset('img/about-video.jpg') }}"
-                            class="w-full aspect-[16/10] object-cover">
-                            {{-- <source src="{{ asset('videos/about.mp4') }}" type="video/mp4"> --}}
-                            <source src="#" type="video/mp4">
-                        </video>
-
-                        <!-- Play Button -->
-                        <button type="button" aria-label="پخش ویدئوی معرفی شهرپشم"
-                            class="group absolute left-1/2 top-1/2
-                        -translate-x-1/2 -translate-y-1/2
-                        flex items-center justify-center
-                        w-28 h-28 rounded-full
-                        bg-white/30 backdrop-blur-md
-                        border border-white/70
-                        shadow-xl
-                        transition-all duration-300
-                        hover:scale-110 hover:bg-white/40">
-                            <span
-                                class="flex items-center justify-center
-                            w-20 h-20 rounded-full
-                            bg-[#174F3B]
-                            border border-white/50
-                            shadow-lg
-                            transition-all duration-300
-                            group-hover:bg-[#20694E]">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"
-                                    class="w-9 h-9 ml-1">
-                                    <path
-                                        d="M7 4.5a1 1 0 0 1 1.5-.86l12 7.5a1 1 0 0 1 0 1.72l-12 7.5A1 1 0 0 1 7 19.5v-15z" />
-                                </svg>
-                            </span>
-                        </button>
-
-                        <span
-                            class="absolute top-5 right-5 bg-white/90 text-[#174F35] text-xs px-4 py-2 rounded-full pointer-events-none">
-                            داستان ما
-                        </span>
-
-                    </div>
-
-                    {{-- Description --}}
-                    <div class="text-center lg:text-right py-4 sm:py-8">
-
-                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#15523A] mb-4">
-                            داستان شهرپشم
-                        </h3>
-
-                        <h4 class="text-lg sm:text-xl lg:text-2xl font-bold text-[#174B35] mb-5">
-                            {{ $setting['secondBannerTitle'] }}
-                        </h4>
-
-                        <p
-                            class="text-sm sm:text-base leading-8 sm:leading-9 text-[#51483E] max-w-xl mx-auto lg:mx-0 mb-7">
-                            {{ $setting['secondBannerSubtitle'] }}
-                        </p>
-
-                        <div class="flex justify-center lg:justify-end mt-7">
-
-                            <a href="{{ route('aboutUs.clientList') }}"
-                                class="inline-flex items-center gap-3 bg-[#07563D] hover:bg-[#0B3F2F] text-white px-7 py-3 rounded-full text-sm font-bold transition shadow-md">
-
-                                بیشتر بدانید
-                                <span>←</span>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
 
 
         {{-- CATEGORIES --}}
         @if(count($categories) > 0)
-        <section id="category" class="py-7 w-full sm:py-9 lg:py-10">
-            <div class="w-11/12 mx-auto">
-
-                <div class="flex items-center gap-3 mb-5 sm:mb-6">
-                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#C6A77D]"></span>
-                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#1E3F34]">
-                        دسته‌بندی محصولات
+            <div class='w-11/12 mx-auto flex justify-center '>
+                <div class="flex items-center gap-3 ">
+                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
+                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#16306c]">
+                        دسته بندی ها 
                     </h2>
-                </div>
-
-                {{-- Categories --}}
-                <div
-                    class="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory
-                    sm:gap-4
-                    lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0
-                    overflow-y-auto
-              [&::-webkit-scrollbar]:h-1.5
-              [&::-webkit-scrollbar-thumb]:bg-[#07563D]
-              [&::-webkit-scrollbar-thumb]:rounded-full">
-
-                    @foreach ($categories as $cat)
-                        @if ($cat->title != 'بدون دسته بندی')
-                            <a href="{{ route('category.relatedProducts', $cat->id) }}"
-                                class="group flex w-[65%] shrink-0 snap-start h-[155px]
-                               flex-col overflow-hidden rounded-2xl border border-[#E8E4DA]
-                               bg-white transition duration-300 hover:-translate-y-1
-                               hover:shadow-lg hover:shadow-[#1E3F34]/10
-                               sm:w-[45%] sm:h-[175px]
-                               lg:w-auto lg:shrink">
-
-                                <div class="relative min-h-0 flex-1 overflow-hidden bg-[#F5F0E6]">
-                                    <img src="{{ asset('storage/' . ($cat->image ?? 'default.png')) }}" alt="{{ $cat->title }}"
-                                        loading="lazy"
-                                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                                </div>
-
-                                <div
-                                    class="flex h-11 shrink-0 items-center justify-between gap-2 bg-[#F8F6F0] px-3 sm:px-4">
-                                    <h3 class="truncate text-xs sm:text-sm font-bold text-[#1E3F34]">
-                                        {{ $cat->title }}
-                                    </h3>
-
-                                    <span
-                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1E3F34] text-white transition group-hover:-translate-x-1">
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2">
-                                            <path d="M19 12H5M12 19l-7-7 7-7" />
-                                        </svg>
-                                    </span>
-                                </div>
-
-                            </a>
-                        @endif
-                    @endforeach
-
+                    <span class=" w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
                 </div>
             </div>
-        </section>
+            <section id="category" class="py-7 w-full ">
+                <div class="w-11/12 mx-auto">
+
+                    {{-- Categories --}}
+                    <div class="flex gap-2 overflow-x-auto pb-4 snap-x snap-mandatory py-6 overflow-y-auto [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar-thumb]:rounded-full">
+
+                        @foreach ($categories as $cat)
+                            @if ($cat->title != 'بدون دسته بندی' && $cat->show_in_home==1)
+                                    <a href="{{ route('category.relatedProducts', $cat->id) }}"
+                                        class="group flex w-36 shrink-0 snap-start flex-col items-center gap-3 rounded-2xl bg-transparent p-2 text-center transition duration-300 hover:-translate-y-1 sm:w-48 border-none outline-none">
+
+                                        <div class="relative size-28 overflow-hidden rounded-xl bg-[#eae6f4] ring-2 ring-white ring-offset-2 ring-offset-[#fde6f1] shadow-md transition duration-500 group-hover:scale-105 group-hover:ring-[#ec4899] sm:size-36 lg:size-40">
+                                            <img src="{{ asset('storage/' . $cat->image ?? 'default.png') }}"
+                                                alt="{{ $cat->title }}"
+                                                loading="lazy"
+                                                class="h-full w-full object-cover">
+                                        </div>
+
+                                        <h3 class="max-w-full text-xs font-bold leading-6 text-[#16306c] transition group-hover:text-[#ec4899] sm:text-sm">
+                                            {{ $cat->title }}
+                                        </h3>
+
+                                    </a>
+                            @endif
+                        @endforeach
+
+                    </div>
+                </div>
+            </section>
         @endif
+        
         {{-- packs --}}
         @if(count($packs) > 0)
+            <div class='w-11/12 mx-auto flex justify-center '>
+                <div class="flex items-center gap-3 ">
+                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
+                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#16306c]">
+                        پک های محصول
+                    </h2>
+                    <span class=" w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
+                </div>
+            </div>
         <section id="category" class="py-7 w-full sm:py-9 lg:py-10">
             <div class="w-11/12 mx-auto">
-
-                <div class="flex items-center gap-3 mb-5 sm:mb-6">
-                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#C6A77D]"></span>
-                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#1E3F34]">
-                       پک های محصول
-                    </h2>
-                </div>
 
                 {{-- packs --}}
                 <div
@@ -556,33 +399,33 @@
                     lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0
                     overflow-y-auto
               [&::-webkit-scrollbar]:h-1.5
-              [&::-webkit-scrollbar-thumb]:bg-[#07563D]
+              [&::-webkit-scrollbar-thumb]:bg-[#16306c]
               [&::-webkit-scrollbar-thumb]:rounded-full">
 
                     @foreach ($packs as $pack)
                         @if ($pack->show_in_home ==1)
                             <a href="{{ route('pack.single', $pack->id) }}"
                                 class="group flex w-[65%] shrink-0 snap-start h-[155px]
-                               flex-col overflow-hidden rounded-2xl border border-[#E8E4DA]
+                               flex-col overflow-hidden rounded-2xl border border-[#fde6f1]
                                bg-white transition duration-300 hover:-translate-y-1
-                               hover:shadow-lg hover:shadow-[#1E3F34]/10
+                               hover:shadow-lg hover:shadow-[#16306c]/10
                                sm:w-[45%] sm:h-[175px]
                                lg:w-auto lg:shrink">
 
-                                <div class="relative min-h-0 flex-1 overflow-hidden bg-[#F5F0E6]">
+                                <div class="relative min-h-0 flex-1 overflow-hidden bg-[#fde6f1]">
                                     <img src="{{ asset('storage/' . ($pack->image ?? 'default.png')) }}" alt="{{ $pack->title }}"
                                         loading="lazy"
                                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                                 </div>
 
                                 <div
-                                    class="flex h-11 shrink-0 items-center justify-between gap-2 bg-[#F8F6F0] px-3 sm:px-4">
-                                    <h3 class="truncate text-xs sm:text-sm font-bold text-[#1E3F34]">
+                                    class="flex h-11 shrink-0 items-center justify-between gap-2 bg-[#E6D9F1] px-3 sm:px-4">
+                                    <h3 class="truncate text-xs sm:text-sm font-bold text-[#16306c]">
                                         {{ $pack->title }}
                                     </h3>
 
                                     <span
-                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1E3F34] text-white transition group-hover:-translate-x-1">
+                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B5CCF1] text-white transition group-hover:-translate-x-1">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                             stroke-width="2">
                                             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -599,43 +442,52 @@
         </section>
         @endif
 
+
         {{-- SERVICES --}}
-        {{-- <section id="خدمات" class="py-2 sm:py-4">
+        <div class='w-11/12 mx-auto flex justify-center '>
+            <div class="flex items-center gap-3 mb-5 sm:mb-6">
+                <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
+                <h2 class="sm:text-xl lg:text-2xl font-black text-[#16306c]">
+                    خدمات 
+                </h2>
+                <span class=" w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
+            </div>
+        </div>
+         <section id="خدمات" class="w-full py-2 sm:py-4 bg-gradient-to-l from-[#e9d9f1] via-[#c4d6f5] to-[#b4cbf1]">
+            <div class="w-11/12 mx-auto overflow-hidden rounded-2xl px-3 py-5 sm:px-6 sm:py-6">
 
-    <div class="w-[92%] max-w-[1440px] mx-auto overflow-hidden rounded-2xl border border-[#E7E2D8] bg-[#F8F6F0] px-3 py-5 sm:px-6 sm:py-6">
+                <div class="flex flex-col sm:grid sm:grid-cols-2 sm:lg:grid-cols-4 gap-3 lg:gap-5 items-start justify-start text-center">
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+                    @for ($i = 1; $i <= 4; $i++)
 
-            @for ($i = 1; $i <= 4; $i++)
+                        <div class="w-full flex items-center justify-evenly sm:justify-center gap-3 sm:gap-4 min-w-0 p-2 sm:p-3">
 
-                <div class="flex items-center justify-center gap-3 sm:gap-4 min-w-0 p-2 sm:p-3">
+                            <div class="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-white p-2.5 shadow-sm">
+                                <img
+                                    src="{{ asset('storage/'.$setting['serviceImage'.$i]) }}"
+                                    alt=""
+                                    loading="lazy"
+                                    class="w-full h-full object-contain"
+                                >
+                            </div>
 
-                    <div class="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-white p-2.5 shadow-sm">
-                        <img
-                            src="{{ asset('storage/'.$setting['serviceImage'.$i]) }}"
-                            alt=""
-                            loading="lazy"
-                            class="w-full h-full object-contain"
-                        >
-                    </div>
+                            <div class="min-w-0 sm:max-w-full max-w-20">
+                                <h3 class="text-xs sm:text-sm font-bold text-[#16306c] leading-6">
+                                    {{ $setting['serviceTitle'.$i] }}
+                                </h3>
 
-                    <div class="min-w-0">
-                        <h3 class="text-xs sm:text-sm font-bold text-[#1E3F34] leading-6">
-                            {{ $setting['serviceTitle'.$i] }}
-                        </h3>
+                                <p class="mt-1 text-[10px] sm:text-xs leading-6 text-[#16306c]/60">
+                                    {{ $setting['serviceSubTitle'.$i] }}
+                                </p>
+                            </div>
 
-                        <p class="mt-1 text-[10px] sm:text-xs leading-6 text-[#7C887F]">
-                            {{ $setting['serviceSubTitle'.$i] }}
-                        </p>
-                    </div>
+                        </div>
+
+                    @endfor
 
                 </div>
-
-            @endfor
-
-        </div>
-    </div>
-</section> --}}
+            </div>
+        </section> 
 
 
         {{-- PRODUCTS --}}
@@ -647,16 +499,16 @@
                 {{-- Title --}}
                 <div class="text-center mb-9">
                     <div class="flex items-center justify-center gap-5">
-                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
+                        <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
 
                         <h2 class="text-2xl md:text-3xl font-black">
                             محصولات محبوب
                         </h2>
 
-                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
+                        <span class="w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
                     </div>
 
-                    <p class="text-sm mt-3 text-[#625747]">
+                    <p class="text-sm mt-3 text-[#16306c]">
                         انتخابی برتر از میان محصولات
                     </p>
                 </div>
@@ -666,7 +518,7 @@
                     class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory
                     overflow-y-auto
                     [&::-webkit-scrollbar]:h-1.5
-                    [&::-webkit-scrollbar-thumb]:bg-[#07563D]
+                    [&::-webkit-scrollbar-thumb]:bg-[#16306c]
                     [&::-webkit-scrollbar-thumb]:rounded-full
                     md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0
                     lg:grid-cols-5 lg:gap-5">
@@ -751,8 +603,8 @@
                         <div class="products group flex flex-col h-full min-w-0
                             w-[65%] shrink-0 snap-start
                             md:w-auto md:shrink
-                            bg-[#FFFCF6] rounded-[22px] border border-[#E9DFCF]
-                            p-3 shadow-sm hover:shadow-xl hover:-translate-y-1
+                            bg-white rounded-[22px] border border-[#f4d9e7]
+                            p-3 shadow-md shadow-[#16306c]/5 hover:shadow-xl hover:-translate-y-1
                             transition duration-300"
                             data-product-id="{{ $product->id }}">
 
@@ -768,7 +620,7 @@
                                     </span>
                                 @endif
                                 <a href="{{ route('product.show', $product->id) }}">
-                                    <div class="overflow-hidden rounded-[15px] bg-[#F1EDE5]">
+                                    <div class="overflow-hidden rounded-[15px] bg-[#eae6f4]">
                                         <img src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}" alt="{{ $product->title }}"
                                             loading="lazy"
                                             class="w-full aspect-square object-cover group-hover:scale-105 transition duration-500">
@@ -784,7 +636,7 @@
                                     @endphp
 
                                     <button type="button"
-                                        class="favorite-btn absolute top-2 left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-gray-500 shadow-md transition-all duration-200 hover:scale-110 disabled:cursor-wait disabled:opacity-60"
+                                        class="favorite-btn absolute top-2 left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#16306c]/60 shadow-md transition-all duration-200 hover:scale-110 disabled:cursor-wait disabled:opacity-60 active:scale-75"
                                         data-product-id="{{ $product->id }}"
                                         data-add-url="{{ route('favoriteProduct.add', $product->id) }}"
                                         data-remove-url="{{ route('favoriteProduct.remove', $product->id) }}"
@@ -792,7 +644,7 @@
                                         aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
                                         aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">
 
-                                        <svg class="favorite-icon h-5 w-5 transition-colors duration-200 {{ $isFavorite ? 'text-red-500' : 'text-gray-500' }}"
+                                        <svg class="favorite-icon h-5 w-5 transition-colors duration-200 {{ $isFavorite ? 'text-red-500' : 'text-[#16306c]/60' }}"
                                             viewBox="0 0 24 24" fill="{{ $isFavorite ? 'currentColor' : 'none' }}"
                                             stroke="currentColor" stroke-width="1.8">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -803,10 +655,10 @@
 
                             {{-- Product Title --}}
                             <a href="{{ route('product.show', $product->id) }}">
-                                <h3 class="font-bold text-sm mt-4 text-center line-clamp-1 text-[#1E3F34]">
+                                <h3 class="font-bold text-sm mt-4 text-center line-clamp-1 text-[#16306c]">
                                     {{ $product->title }}
                                 </h3>
-                                <h4 class="mt-2 text-center text-xs leading-6 text-[#777267] line-clamp-2 min-h-[48px]">
+                                <h4 class="mt-2 text-center text-xs leading-6 text-[#746b7c] line-clamp-2 min-h-[48px]">
                                     {{ $product->summary }}
                                 </h4>
                             </a>
@@ -817,18 +669,18 @@
 
                                 @if ($isFreeByThirdPrice)
                                     @if ($hasDiscountedPrice)
-                                        <del class="text-xs text-gray-400">{{ number_format($displayPrimaryPrice) }}</del>
+                                        <del class="text-xs text-[#16306c]/50">{{ number_format($displayPrimaryPrice) }}</del>
                                     @endif
                                     <span class="font-black text-emerald-700 text-sm">رایگان</span>
                                 @elseif ($needsPriceInquiry)
                                     {{-- متن «جهت استعلام قیمت» فقط یک بار و روی دکمه نمایش داده می‌شود --}}
                                 @elseif ($hasDiscountedPrice)
-                                    <del class="text-xs text-gray-400">{{ number_format($displayPrimaryPrice) }}</del>
-                                    <span class="font-black text-[#14563C] text-sm">
+                                    <del class="text-xs text-[#16306c]/50">{{ number_format($displayPrimaryPrice) }}</del>
+                                    <span class="font-black text-[#16306c] text-sm">
                                         {{ number_format($displayFinalPrice) }} <span class="text-xs">تومان</span>
                                     </span>
                                 @else
-                                    <span class="font-black text-[#14563C] text-sm">
+                                    <span class="font-black text-[#16306c] text-sm">
                                         {{ number_format($displayFinalPrice) }} <span class="text-xs">تومان</span>
                                     </span>
                                 @endif
@@ -847,22 +699,22 @@
                                 @if ($needsSelection)
                                     {{-- محصول متغیر بدون ترکیب پیش‌فرض: قیمت و موجودی بعد از انتخاب ویژگی مشخص می‌شود --}}
                                     <a href="{{ route('product.show', $product->id) }}"
-                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-600">
+                                        class="flex w-full h-full items-center justify-center rounded-xl bg-[#fde6f1] text-xs font-bold text-[#16306c]/80">
                                         انتخاب ویژگی
                                     </a>
                                 @elseif ($needsPriceInquiry)
                                     <a href="tel:{{ $setting['footerPhone'] ?? '' }}"
-                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-600">
+                                        class="flex w-full h-full items-center justify-center rounded-xl bg-[#fde6f1] text-xs font-bold text-[#16306c]/80">
                                         استعلام قیمت
                                     </a>
                                 @elseif ((int) $displayCount < 1)
                                     <button type="button" disabled
-                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-400 cursor-not-allowed">
+                                        class="flex w-full h-full items-center justify-center rounded-xl bg-[#fde6f1] text-xs font-bold text-[#16306c]/50 cursor-not-allowed">
                                         ناموجود
                                     </button>
                                 @else
                                     <button type="button" onclick="addToCart(this)"
-                                        class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition cursor-pointer">
+                                        class="w-full h-full flex items-center justify-center gap-2 text-xs cursor-pointer rounded-full bg-[#fdb4d0] text-[#16306c] font-bold transition-all duration-300 hover:bg-[#ec4899] hover:text-white disabled:hover:bg-[#fdb4d0] disabled:hover:text-[#16306c]">
 
                                         <span class="font-bold">افزودن به سبد خرید</span>
 
@@ -888,138 +740,211 @@
         </section>
         @endif
 
+@if(count($brands) > 0)
+    <div class="w-11/12 mx-auto flex justify-center">
+        <div class="flex items-center gap-3">
+            <span class="w-8 sm:w-11 h-1 rounded-full bg-[#E8D9F1]"></span>
+            <h2 class="sm:text-xl lg:text-2xl font-black text-[#16306c]">
+                برندهای ما
+            </h2>
+            <span class="w-8 sm:w-11 h-1 rounded-full bg-[#B9CFF3]"></span>
+        </div>
+    </div>
+
+    <section id="brands" class="w-full py-8">
+        <div class="w-11/12 mx-auto">
+            <div class="flex gap-5 overflow-x-auto px-2 py-6 snap-x snap-mandatory
+                        [&::-webkit-scrollbar]:h-0">
+
+                @foreach ($brands as $brand)
+                    @if ($brand->show_in_home == 1 && $brand->is_active == 1)
+
+                        <a href="{{ route('brand.relatedProducts',['brand'=>$brand->id]) }}"
+                           class="group flex w-52 shrink-0 snap-start flex-col items-center
+                                  gap-3 overflow-hidden rounded-3xl border border-[#e8d9f1]
+                                  bg-white shadow-[0_5px_20px_rgba(190,180,220,0.13)]
+                                  transition-all duration-300
+                                  hover:-translate-y-2 hover:border-[#c4d6f5]
+                                  hover:shadow-[0_12px_28px_rgba(190,180,220,0.25)]
+                                  sm:w-64 lg:w-72">
+
+                            {{-- Brand Logo --}}
+                            <div class="flex h-24 w-full items-center justify-center
+                                        overflow-hidden rounded-2xl bg-gradient-to-br
+                                        from-[#f9f4fb] to-[#edf3fc] p-3
+                                        sm:h-28 lg:h-32">
+
+                                @if(!empty($brand->logo_path))
+                                    <img src="{{ asset('storage/' . $brand->logo_path) }}"
+                                         alt="{{ $brand->title }}"
+                                         loading="lazy"
+                                         class="h-full w-full object-contain">
+                                @else
+                                    <span class="text-lg font-black text-[#16306c]">
+                                        {{ $brand->title }}
+                                    </span>
+                                @endif
+
+                            </div>
+
+                            <h3 class="text-sm font-extrabold text-[#16306c]
+                                       transition-colors duration-300
+                                       group-hover:text-[#ec4899]">
+                                {{ $brand->title }}
+                            </h3>
+
+                            <span class="h-1 w-8 rounded-full bg-gradient-to-l
+                                         from-[#B9CFF3] to-[#E8D9F1]
+                                         transition-all duration-300 group-hover:w-14">
+                            </span>
+
+                        </a>
+
+                    @endif
+                @endforeach
+
+            </div>
+        </div>
+    </section>
+@endif
+
+        {{-- PROMOTIONAL BANNER + SERVICE BENEFITS (new homepage visual) --}}
+        <section data-reveal class="relative mx-auto my-10 flex w-11/12 flex-col overflow-hidden rounded-3xl bg-[#bdd1f3] shadow-lg md:min-h-44 md:flex-row">
+            <img src="{{ asset('img/banner/banner.jpg') }}" alt="پیشنهادهای زیبایی نازپری" loading="lazy"
+                class="h-40 w-full object-cover md:h-auto md:w-[42%] md:[mask-image:linear-gradient(to_left,black_0%,black_55%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_left,black_0%,black_55%,transparent_100%)]">
+            <div class="flex flex-1 items-center justify-center p-6 text-center">
+                <div>
+                    <h2 class="text-2xl font-black text-[#16306c] md:text-3xl">تجربه خریدی لذت‌بخش</h2>
+                    <p class="my-3 text-sm text-[#16306c] md:text-base">با نازپری، زیبایی رو به خودت هدیه بده!</p>
+                    <a href="{{ route('aboutUs.clientList') }}"
+                        class="inline-flex items-center gap-2 rounded-full bg-[#16306c] px-7 py-3 text-xs font-bold text-white transition hover:bg-[#ec4899]">
+                        مشاهده راهنمای خرید
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
 
 
         {{-- CUSTOMER REVIEWS --}}
         @if(count($staticUsers) > 0)
-        <section id="reviews" dir="rtl"
-            class="relative isolate overflow-hidden
-            w-11/12 mx-auto my-10
-            py-7 sm:py-9
-            rounded-[30px] bg-[#F8F1E4]">
+            <section id="reviews" dir="rtl"
+                class="relative isolate overflow-hidden
+                w-11/12 mx-auto my-10
+                py-9 sm:py-12
+                rounded-[30px]
+                bg-gradient-to-br from-[#F9EAF2] via-[#F1F0FA] to-[#E5EEFC]">
 
-            {{-- Background --}}
-            <div class="absolute inset-0 -z-10 pointer-events-none">
-
-                {{-- Desktop Background --}}
-                <img src="{{ asset('img/reviews-bg.png') }}" alt=""
-                    class="hidden sm:block w-full h-full object-cover object-center">
-
-                {{-- Mobile Background --}}
-                <img src="{{ asset('img/reviews-bg-mobile.png') }}" alt=""
-                    class="block sm:hidden w-full h-full object-cover object-center">
-
-            </div>
-
-            <div class="w-full mx-auto px-5 lg:px-8">
-
-                {{-- Heading --}}
-                <div class="text-center mb-6">
-                    <h2 class="text-xl sm:text-2xl font-black text-[#214633]">
-                        رضایت مشتریان ما
-                    </h2>
-
-                    <p class="mt-1 text-xs sm:text-sm text-[#626B55]">
-                        اعتماد شما، بزرگ‌ترین انگیزه ما برای بهتر شدن است.
-                    </p>
+                {{-- Decorative Background --}}
+                <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+                    <span class="absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#FDB4D0]/40 blur-3xl"></span>
+                    <span class="absolute -bottom-20 -left-10 w-64 h-64 rounded-full bg-[#B4CBF1]/50 blur-3xl"></span>
+                    <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-40 rounded-full bg-white/40 blur-3xl"></span>
                 </div>
 
-                {{-- Reviews --}}
-                <div class="flex gap-2 overflow-x-auto w-full [&::-webkit-scrollbar]:w-0">
+                <div class="w-full mx-auto px-5 lg:px-8">
 
-                    @foreach ($staticUsers as $staticUser)
-                        <div class="relative bg-[#FFFCF5]/95 rounded-2xl border border-white/80 px-4 py-2 w-full max-w-[240px] min-w-[240px] md:max-w-[280px] md:min-w-[280px] lg:max-w-[300px] lg:min-w-[300px] h-[260px] md:h-[230px] lg:h-[250px] flex flex-col items-center justify-center shadow-[0_6px_20px_rgba(91,75,48,0.07)] transition-all duration-300">
-                            <img src="{{ asset('img/user.png') }}" alt="{{ $staticUser->name }}" class="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full object-cover border-[3px] border-[#E4E0C5] shrink-0">
-                            <h3 class="mt-2 md:mt-2 lg:mt-3 text-xs md:text-sm font-bold text-[#244632] shrink-0"> {{ $staticUser->name }} </h3>
-                            <p class="mt-2 md:mt-2 lg:mt-3 text-[11px] md:text-xs lg:text-sm text-[#45483C] leading-6 md:leading-6 lg:leading-7 text-center line-clamp-3 overflow-hidden">
-                                {{ $staticUser->message }}
-                            </p>
-                        </div>
-                    @endforeach
+                    {{-- Heading --}}
+                    <div class="text-center mb-8 sm:mb-10">
 
-                </div>
-            </div>
-        </section>
-        @endif
+                        <span class="inline-flex items-center gap-2 rounded-full
+                            bg-white/75 border border-white px-4 py-1.5
+                            text-[10px] sm:text-xs font-bold text-[#EC4899] mb-3">
+                            <span class="w-2 h-2 rounded-full bg-[#EC4899]"></span>
+                            تجربه خرید از نازپری
+                        </span>
 
-        {{-- NEWSLETTER --}}
-        <section class="w-full py-8">
+                        <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-[#16306c]">
+                            رضایت مشتریان ما
+                        </h2>
 
-            <div class="w-11/12 mx-auto relative overflow-hidden rounded-[30px] min-h-[190px]">
-
-                {{-- Background Image --}}
-                <div class="absolute inset-0">
-                    <img src="{{ asset('img/newsletter.jpg') }}" alt=""
-                        class="w-full h-full object-cover object-center">
-                </div>
-
-                {{-- Content --}}
-                <div class="relative z-10 grid md:grid-cols-3 items-center gap-5 p-7 md:p-10 md:pr-34 min-h-[190px]">
-
-
-
-                    <div class="text-center md:text-right md:col-span-2">
-
-                        <h3 class="text-xl font-black mb-3 text-[#123F30]">
-                            با ما بمانید
-                        </h3>
-
-                        <p class="text-sm leading-7 text-[#574D3F] mb-5">
-                            برای دریافت جدیدترین محصولات و پیشنهادهای ویژه
-                            در خبرنامه عضو شوید.
+                        <p class="mt-2 text-xs sm:text-sm text-[#667394]">
+                            اعتماد شما، بزرگ‌ترین انگیزه ما برای بهتر شدن است.
                         </p>
 
-                        <form action="#" method="POST" class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="flex items-center justify-center gap-1.5 mt-4">
+                            <span class="w-8 h-1 rounded-full bg-[#FDB4D0]"></span>
+                            <span class="w-3 h-1 rounded-full bg-[#B4CBF1]"></span>
+                            <span class="w-3 h-1 rounded-full bg-[#EC4899]/60"></span>
+                        </div>
 
-                            @csrf
+                    </div>
 
-                            <input type="text" name="email" placeholder="شماره موبایل یا ایمیل خود را وارد کنید"
-                                class="w-full flex-1 bg-white/90 rounded-full px-5 py-3 text-sm outline-none border border-[#E5D8C5] focus:border-[#14563C]">
+                    {{-- Reviews --}}
+                    <div class="flex gap-3 sm:gap-4 overflow-x-auto w-full pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-white/40 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#B4CBF1] [&::-webkit-scrollbar-thumb]:rounded-full">
 
-                            <button type="submit"
-                                class="w-full sm:w-auto bg-[#07563D] hover:bg-[#0B3F2F] text-white px-7 py-3 rounded-full text-sm transition whitespace-nowrap">
-                                عضویت در خبرنامه
-                            </button>
+                        @foreach ($staticUsers as $staticUser)
+                            <div class="relative group bg-white/90 backdrop-blur-sm rounded-[24px] border border-white px-4 py-5 sm:px-5 w-full max-w-[240px] min-w-[240px] md:max-w-[280px] md:min-w-[280px] lg:max-w-[300px] lg:min-w-[300px] h-[260px] md:h-[250px] flex flex-col items-center justify-center snap-center shadow-[0_8px_28px_rgba(22,48,108,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(22,48,108,0.12)]">
 
-                        </form>
-                        <div class="hidden md:block"></div>
+                                {{-- Quote Decoration --}}
+                                <span class="absolute top-3 right-4text-4xl leading-none font-seriftext-[#FDB4D0] opacity-80">“</span>
+
+                                {{-- User Image --}}
+                                <div class="relative shrink-0">
+                                    <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-[#FDB4D0] to-[#B4CBF1]"></div>
+
+                                    <img src="{{ asset('img/user.png') }}" alt="{{ $staticUser->name }}" class="relative w-14 h-14 md:w-16 md:h-16 lg:w-[72px] lg:h-[72px] rounded-full object-cover border-[3px] border-white">
+                                </div>
+
+                                {{-- User Name --}}
+                                <h3 class="mt-3 text-xs md:text-sm font-black text-[#16306c] shrink-0">
+                                    {{ $staticUser->name }}
+                                </h3>
+
+                                {{-- Small Accent --}}
+                                <div class="flex items-center gap-1 mt-2 mb-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#FDB4D0]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#B4CBF1]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#EC4899]/70"></span>
+                                </div>
+
+                                {{-- Review Text --}}
+                                <p class="mt-1 text-[11px] md:text-xs lg:text-sm
+                                    text-[#596783] leading-6 md:leading-7
+                                    text-center line-clamp-3 overflow-hidden">
+                                    {{ $staticUser->message }}
+                                </p>
+
+                            </div>
+                        @endforeach
 
                     </div>
 
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
+
 
         {{-- ABOUT BANNER --}}
         {{-- <section id="about" class="pb-8 sm:pb-10">
 
-    <div class="relative mx-auto min-h-[150px] sm:min-h-[165px] w-[92%] max-w-[1440px] overflow-hidden rounded-2xl bg-[#F3EEE4]">
+    <div class="relative mx-auto min-h-[150px] sm:min-h-[165px] w-[92%] max-w-[1440px] overflow-hidden rounded-2xl bg-[#fde6f1]">
 
         <img
             src="{{ asset('storage/'.$setting['secondBanner']) }}"
-            alt="درباره شهرپشم"
+            alt="درباره نازپری"
             loading="lazy"
             class="absolute inset-0 h-full w-full object-cover object-left"
         >
 
-        <div class="absolute inset-0 bg-gradient-to-l from-[#F3EEE4] via-[#F3EEE4]/95 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-l from-[#fde6f1] via-[#fde6f1]/95 to-transparent"></div>
 
         <div class="absolute right-0 top-0 z-10 flex h-full w-[52%] flex-col items-start justify-center gap-2 px-4 sm:px-8 text-right">
 
-            <span class="text-xs font-bold text-[#8B795D]">
-                درباره شهرپشم
+            <span class="text-xs font-bold text-[#16306c]/60">
+                درباره نازپری
             </span>
 
-            <h2 class="text-lg sm:text-2xl font-black leading-relaxed text-[#1E3F34]">
+            <h2 class="text-lg sm:text-2xl font-black leading-relaxed text-[#16306c]">
                 {{ $setting['secondBannerTitle'] }}
             </h2>
 
-            <p class="line-clamp-2 text-[10px] sm:text-xs leading-6 text-[#4F6055]">
+            <p class="line-clamp-2 text-[10px] sm:text-xs leading-6 text-[#16306c]">
                 {{ $setting['secondBannerSubtitle'] }}
             </p>
 
             <a href="{{ route('aboutUs.list') }}"
-            class="mt-1 inline-flex items-center gap-2 rounded-lg bg-[#1E3F34] px-4 py-2 text-[10px] sm:text-xs font-bold text-white transition hover:bg-[#142E26]">
+            class="mt-1 inline-flex items-center gap-2 rounded-lg bg-[#16306c] px-4 py-2 text-[10px] sm:text-xs font-bold text-white transition hover:bg-[#ec4899]">
 
                 {{ $setting['secondBannerButton'] }}
 
@@ -1103,7 +1028,7 @@
 
                         icon.setAttribute('fill', newState ? 'currentColor' : 'none');
                         icon.classList.toggle('text-red-500', newState);
-                        icon.classList.toggle('text-gray-500', !newState);
+                        icon.classList.toggle('text-[#16306c]/60', !newState);
                     } else {
                         icon.innerHTML = previousIcon;
                         // alert(response.message || 'عملیات انجام نشد.');
@@ -1361,26 +1286,93 @@
         window.nextStory = nextStory;
         window.prevStory = prevStory;
 
-        let currentSlide = 0;
-        const slides = document.querySelector('.slides');
-        const totalSlides = document.querySelectorAll('.slide').length;
-        function showSlide(index) {
-            if (index >= totalSlides) currentSlide = 0;
-            else if (index < 0) currentSlide = totalSlides - 1;
-            else currentSlide = index;
-            
-            // تغییر  حرکت به راست (مثبت) برای RTL
-            slides.style.transform = `translateX(${currentSlide * 100}%)`;
-        }
-        // معکوس کردن عملکرد دکمه‌ها برای RTL
-        document.querySelector('.next').addEventListener('click', () => showSlide(currentSlide - 1));
-        document.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide + 1));
-        // تغییر  حرکت اتوماتیک
-        setInterval(() => showSlide(currentSlide - 1), 5000);
+        // اسلایدر قدیمی (.slides / .slide) حذف شد؛ ساختار فعلی صفحه با #slider و [data-slide] کنترل می‌شود.
+        // حذف کد قدیمی از خطای null و توقف اجرای اسکریپت‌های بعدی جلوگیری می‌کند.
+        // اسلایدر صفحه اصلی: منطق مستقل؛ سایر اسکریپت‌های پروژه بدون تغییر
+        (() => {
+            const slider = document.querySelector('#slider');
+            if (!slider) return;
 
-        // مقداردهی اولیه
-        showSlide(0);
+            const slides = [...slider.querySelectorAll('[data-slide]')];
+            const dotsBox = slider.querySelector('[data-dots]');
+            const nextButton = slider.querySelector('[data-next]');
+            const prevButton = slider.querySelector('[data-prev]');
+            if (!slides.length || !dotsBox || !nextButton || !prevButton) return;
 
-        
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let current = 0;
+            let timer;
+
+            const dots = slides.map((slide, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'h-2.5 w-2.5 rounded-full bg-white shadow transition-all';
+                button.setAttribute('aria-label', 'اسلاید ' + (index + 1));
+                button.addEventListener('click', () => go(index));
+                dotsBox.appendChild(button);
+                return button;
+            });
+
+            function stop() {
+                window.clearTimeout(timer);
+            }
+
+            function play() {
+                stop();
+                if (!reducedMotion && !document.hidden) {
+                    timer = window.setTimeout(() => go(current + 1), 5500);
+                }
+            }
+
+            function go(index) {
+                current = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, slideIndex) => {
+                    const active = slideIndex === current;
+                    slide.toggleAttribute('data-active', active);
+                    slide.inert = !active;
+                });
+
+                dots.forEach((dot, dotIndex) => {
+                    const active = dotIndex === current;
+                    dot.setAttribute('aria-current', active ? 'true' : 'false');
+                    dot.classList.toggle('w-7', active);
+                    dot.classList.toggle('bg-[#ec4899]', active);
+                });
+
+                play();
+            }
+
+            nextButton.addEventListener('click', () => go(current + 1));
+            prevButton.addEventListener('click', () => go(current - 1));
+            slider.addEventListener('mouseenter', stop);
+            slider.addEventListener('mouseleave', play);
+            document.addEventListener('visibilitychange', () => document.hidden ? stop() : play());
+
+            let startX = null;
+            slider.addEventListener('pointerdown', event => {
+                startX = event.clientX;
+            });
+            slider.addEventListener('pointerup', event => {
+                if (startX === null) return;
+                const distance = event.clientX - startX;
+                if (Math.abs(distance) > 50) go(current + (distance > 0 ? 1 : -1));
+                startX = null;
+            });
+            slider.addEventListener('pointercancel', () => {
+                startX = null;
+            });
+            slider.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') go(current + 1);
+                if (event.key === 'ArrowRight') go(current - 1);
+            });
+
+            slider.querySelectorAll('img').forEach(image => {
+                image.draggable = false;
+            });
+
+            go(0);
+        })();
+
     </script>
 @endsection

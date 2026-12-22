@@ -1,13 +1,14 @@
+
 // آیتم‌هایی که بدون قیمت (و بدون قیمت سوم) وارد سبد شده‌اند حذف می‌شوند؛ آیتم رایگان (قیمت سوم = ۰) می‌ماند
 ; (function purgeZeroPriceItems() {
     try {
-        const list = JSON.parse(localStorage.getItem('shahrpashProducts') || '[]')
+        const list = JSON.parse(localStorage.getItem('nazpariProducts') || '[]')
         if (!Array.isArray(list)) return
 
         const clean = list.filter(item => hasThirdPrice(item) || getProductPrice(item) > 0)
 
         if (clean.length !== list.length) {
-            localStorage.setItem('shahrpashProducts', JSON.stringify(clean))
+            localStorage.setItem('nazpariProducts', JSON.stringify(clean))
         }
     } catch (error) { }
 })()
@@ -15,20 +16,20 @@
     // پک‌های بدون قیمت یا با قیمت نهایی صفر از سبد حذف می‌شوند.
     ; (function purgeZeroPricePacks() {
         try {
-            const list = JSON.parse(localStorage.getItem('packs') || '[]')
+            const list = JSON.parse(localStorage.getItem('nazpariPacks') || '[]')
             if (!Array.isArray(list)) return
 
             const clean = list.filter(item => getPackPrice(item) > 0)
 
             if (clean.length !== list.length) {
-                localStorage.setItem('packs', JSON.stringify(clean))
+                localStorage.setItem('nazpariPacks', JSON.stringify(clean))
             }
         } catch (error) { }
     })()
 
 // آیتم‌هایی که از قبل در سبد بوده‌اند هم فیلد جدید را بگیرند
 ; (function fillBasketPrices() {
-    ['shahrpashProducts', 'packs'].forEach(key => {
+    ['nazpariProducts', 'nazpariPacks'].forEach(key => {
         try {
             const list = JSON.parse(localStorage.getItem(key) || '[]')
             if (!Array.isArray(list)) return
@@ -43,13 +44,13 @@ let addPackToCartBtn = document.getElementById('addPackToCartBtn')
 let cartItemsBlock = document.getElementById('cartItemsBlock')
 let cartLink = document.getElementById('cartLink')
 orderBasket = document.getElementById('orderBasket')
-localProducts = JSON.parse(localStorage.getItem('shahrpashProducts'))
-localPacks = JSON.parse(localStorage.getItem('packs'))
+localProducts = JSON.parse(localStorage.getItem('nazpariProducts'))
+localPacks = JSON.parse(localStorage.getItem('nazpariPacks'))
 let popupFlag = false
 
 function readCartProducts() {
     try {
-        const value = JSON.parse(localStorage.getItem('shahrpashProducts') || '[]')
+        const value = JSON.parse(localStorage.getItem('nazpariProducts') || '[]')
         return Array.isArray(value) ? value : []
     } catch (error) {
         return []
@@ -70,7 +71,7 @@ function updateBasketQuantity(change) {
     if (typeof totalCartQuantity === 'undefined') {
         let packs = []
         try {
-            packs = JSON.parse(localStorage.getItem('packs') || '[]') || []
+            packs = JSON.parse(localStorage.getItem('nazpariPacks') || '[]') || []
         } catch (error) {
             packs = []
         }
@@ -191,11 +192,11 @@ function renderProductQuantityControl(container, product) {
     const isPopup = container.closest('.parentItem') !== null
 
     container.innerHTML = `
-        <div class="${isPopup ? 'w-full' : 'w-full h-full p-2'} transition-all py-2 duration-300 hover:brightness-110 group cursor-pointer bg-[#07563D] hover:bg-[#0B3F2F] text-white flex gap-2 justify-center items-center rounded-xl">
+        <div class="${isPopup ? 'w-full' : 'w-full h-full'} flex gap-2 group items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300">
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 transition-all duration-300 text-white flex justify-center items-center text-lg font-bold ${reachedStock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${reachedStock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
                 ${reachedStock ? 'disabled' : ''}
                 data-state="+">
                 +
@@ -203,13 +204,13 @@ function renderProductQuantityControl(container, product) {
 
             <input
                 type="number"
-                class="w-1/3 transition-all duration-300 text-white text-sm text-center outline-none in-fa"
+                class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa"
                 readonly
                 value="${quantity}">
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 transition-all duration-300 text-white flex justify-center items-center text-lg font-bold cursor-pointer"
+                class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer"
                 data-state="-">
                 -
             </button>
@@ -239,7 +240,7 @@ function restoreProductAddButton(container) {
 
     // اولویت: بدون قیمت ← استعلام قیمت | بدون موجودی ← ناموجود | وگرنه ← افزودن به سبد خرید
     if (containerHasNoPrice(container)) {
-        container.innerHTML = getPriceInquiryLinkHtml('w-full h-full flex items-center justify-center bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition cursor-pointer')
+        container.innerHTML = getPriceInquiryLinkHtml('w-full h-full flex items-center justify-center text-xs cursor-pointer rounded-full bg-[#fdb4d0] text-[#16306c] font-bold transition-all duration-300 hover:bg-[#ec4899] hover:text-white disabled:hover:bg-[#fdb4d0] disabled:hover:text-[#16306c]')
     } else {
         const outOfStock = Number(container.dataset.count || 0) < 1
         const text = outOfStock ? 'ناموجود' : 'افزودن به سبد خرید'
@@ -249,7 +250,7 @@ function restoreProductAddButton(container) {
             ${outOfStock ? 'disabled' : 'onclick="addToCart(this)"'}
             aria-label="${text}"
             title="${text}"
-            class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}">
+            class="w-full h-full flex items-center justify-center gap-2 text-xs ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} rounded-full bg-[#fdb4d0] text-[#16306c] font-bold transition-all duration-300 hover:bg-[#ec4899] hover:text-white disabled:hover:bg-[#fdb4d0] disabled:hover:text-[#16306c]">
             <span class="font-bold">${text}</span>
         </button>`
     }
@@ -384,7 +385,7 @@ function addToCart(btn) {
     btn.disabled = true
     btn.removeAttribute('onclick')
     btn.innerHTML = `
-        <div class="w-5 h-5 border-2 border-white border-t-(--primary-text-color) rounded-full animate-spin"></div>
+        <div class="w-5 h-5 border-2 border-white border-t-[#16306c] rounded-full animate-spin"></div>
     `
 
     $.ajax({
@@ -482,7 +483,7 @@ function addToCart(btn) {
 
                 const savedProduct = existing || response
 
-                localStorage.setItem('shahrpashProducts', JSON.stringify(products))
+                localStorage.setItem('nazpariProducts', JSON.stringify(products))
 
                 localProducts = products
 
@@ -516,7 +517,7 @@ function restoreAddToCartButton(btn) {
     btn.disabled = false
     btn.setAttribute('onclick', 'addToCart(this)')
     btn.innerHTML = `
-        <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold transition-all duration-300 group-hover:text-white">
+        <span class="lg:text-sm text-[10px] text-[#16306c] font-bold transition-all duration-300 group-hover:text-white">
             افزودن به سبد خرید
         </span>
     `
@@ -588,10 +589,10 @@ function setCount(btn) {
             })
 
             // اگر هیچ محصول و پکیجی در سبد باقی نمانده، انتقال به صفحه هوم
-            const packs = JSON.parse(localStorage.getItem('packs') || '[]')
+            const packs = JSON.parse(localStorage.getItem('nazpariPacks') || '[]')
 
             if (localProducts.length === 0 && packs.length === 0) {
-                localStorage.setItem('shahrpashProducts', JSON.stringify(localProducts))
+                localStorage.setItem('nazpariProducts', JSON.stringify(localProducts))
                 window.location.href = url
                 return
             }
@@ -616,7 +617,7 @@ function setCount(btn) {
         }
     }
 
-    localStorage.setItem('shahrpashProducts', JSON.stringify(localProducts))
+    localStorage.setItem('nazpariProducts', JSON.stringify(localProducts))
 
     if (orderBasket && orderBasket.children[1]) {
         orderBasket.children[1].innerText = totalCartQuantity
@@ -629,7 +630,7 @@ function setCount(btn) {
 
 function readCartPacks() {
     try {
-        const value = JSON.parse(localStorage.getItem('packs') || '[]')
+        const value = JSON.parse(localStorage.getItem('nazpariPacks') || '[]')
         return Array.isArray(value) ? value : []
     } catch (error) {
         return []
@@ -637,7 +638,7 @@ function readCartPacks() {
 }
 
 function saveCartPacks(packs) {
-    localStorage.setItem('packs', JSON.stringify(packs))
+    localStorage.setItem('nazpariPacks', JSON.stringify(packs))
     localPacks = packs
 }
 
@@ -702,7 +703,7 @@ function restorePackButton(container) {
 
     // اولویت: بدون قیمت ← استعلام قیمت | بدون موجودی ← ناموجود | وگرنه ← افزودن به سبد خرید
     if (packContainerHasNoPrice(container)) {
-        container.innerHTML = getPriceInquiryLinkHtml('w-full px-2 py-3 min-h-12 h-full flex justify-center items-center rounded-xl bg-(--light-green-btn) text-(--primary-text-color) lg:text-sm text-[10px] cursor-pointer')
+        container.innerHTML = getPriceInquiryLinkHtml('w-full px-2 py-3 min-h-12 h-full flex justify-center items-center lg:text-sm text-[10px] cursor-pointer rounded-full bg-[#fdb4d0] text-[#16306c] font-bold transition-all duration-300 hover:bg-[#ec4899] hover:text-white disabled:hover:bg-[#fdb4d0] disabled:hover:text-[#16306c]')
         return
     }
 
@@ -714,14 +715,14 @@ function restorePackButton(container) {
         <button type="button"
             ${outOfStock ? 'disabled' : 'onclick="addPackToCart(this)"'}
             data-pack-id="${packIdAttr}"
-            class="w-full px-2 py-3 min-h-12 h-full flex gap-2 justify-center items-center rounded-xl transition-all duration-300 bg-(--light-green-btn) group ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-(--green-btn)'}">
+            class="w-full px-2 py-3 min-h-12 h-full flex gap-2 justify-center items-center group ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} rounded-full bg-[#fdb4d0] text-[#16306c] font-bold transition-all duration-300 hover:bg-[#ec4899] hover:text-white disabled:hover:bg-[#fdb4d0] disabled:hover:text-[#16306c]">
             ${outOfStock ? '' : `
             <div>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="lg:size-4 size-3 fill-(--primary-text-color) transition-all duration-300 group-hover:fill-white">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="lg:size-4 size-3 fill-[#16306c] transition-all duration-300 group-hover:fill-white">
                     <path d="M16 0H0V32H16 67.2l77.2 339.5 2.8 12.5H160 496h16V352H496 172.8l-14.5-64H496L566 64l10-32H542.5 100L95.6 12.5 92.8 0H80 16zm91.3 64H532.5l-60 192H151L107.3 64zM184 432a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm0 80a56 56 0 1 0 0-112 56 56 0 1 0 0 112zm248-56a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm80 0a56 56 0 1 0 -112 0 56 56 0 1 0 112 0z"></path>
                 </svg>
             </div>`}
-            <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold transition-all duration-300 ${outOfStock ? '' : 'group-hover:text-white'}">${text}</span>
+            <span class="lg:text-sm text-[10px] text-[#16306c] font-bold transition-all duration-300 ${outOfStock ? '' : 'group-hover:text-white'}">${text}</span>
         </button>`
 }
 
@@ -739,27 +740,27 @@ function renderPackQuantityControl(container, pack) {
     const isPopup = container.closest('.parentItem') !== null
 
     const wrapClass = isPopup
-        ? 'w-full py-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white'
-        : 'w-full min-h-12 p-2 h-full hover:bg-(--green-btn) bg-(--light-green-btn)'
+        ? 'w-full'
+        : 'w-full min-h-12 h-full'
 
     const textClass = isPopup
         ? 'text-white'
-        : 'text-(--primary-text-color) group-hover:text-white'
+        : 'text-[#16306c] group-hover:text-white'
 
     container.innerHTML = `
-        <div class="${wrapClass} transition-all duration-300 group cursor-pointer flex gap-2 justify-center items-center rounded-xl">
+        <div class="${wrapClass} flex gap-2 group items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300">
             <button type="button"
                 onclick="event.stopPropagation(); setPackCount(this)"
-                class="w-1/3 transition-all duration-300 ${textClass} flex justify-center items-center text-lg font-bold ${reached ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${reached ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
                 ${reached ? 'disabled' : ''}
                 data-state="+">+</button>
             <input type="number"
-                class="w-1/3 transition-all duration-300 ${textClass} text-sm text-center outline-none in-fa"
+                class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa"
                 readonly
                 value="${quantity}">
             <button type="button"
                 onclick="event.stopPropagation(); setPackCount(this)"
-                class="w-1/3 transition-all duration-300 ${textClass} flex justify-center items-center text-lg font-bold cursor-pointer"
+                class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer"
                 data-state="-">-</button>
         </div>`
 }
@@ -838,7 +839,7 @@ function addPackToCart(btn) {
 
     btn.disabled = true
     btn.removeAttribute('onclick')
-    btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-(--primary-text-color) rounded-full animate-spin"></div>`
+    btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-[#16306c] rounded-full animate-spin"></div>`
 
     $.ajax({
         url: api + 'findPack/' + packId,
@@ -1006,14 +1007,14 @@ if (orderBasket) {
     orderBasket.addEventListener('click', () => {
         let hasProducts = (() => {
             try {
-                let p = JSON.parse(localStorage.getItem('shahrpashProducts'))
+                let p = JSON.parse(localStorage.getItem('nazpariProducts'))
                 return p && p.length > 0
             } catch (e) { return false }
         })()
 
         let hasPacks = (() => {
             try {
-                let p = JSON.parse(localStorage.getItem('packs'))
+                let p = JSON.parse(localStorage.getItem('nazpariPacks'))
                 return p && p.length > 0
             } catch (e) { return false }
         })()
@@ -1029,38 +1030,38 @@ if (orderBasket) {
 
                 if (parentCart) parentCart.innerHTML = ''
 
-                localProducts = JSON.parse(localStorage.getItem('shahrpashProducts')) || []
+                localProducts = JSON.parse(localStorage.getItem('nazpariProducts')) || []
                 if (localProducts.length) {
                     localProducts.forEach((prod) => {
                         let element = document.createElement('div')
-                        element.classList = 'bg-[#00000] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-(--border-color) parentItem'
+                        element.classList = 'bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-[#fde6f1] parentItem'
                         element.innerHTML = `
                             <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl flex items-center justify-center text-2xl shrink-0">
                                 <img src="${imgPath + (prod.mainImg ?? 'default.png')}" class="size-full object-cover" alt="">
                             </div>
                             <div class="flex-1 min-w-0 products">
-                                <h3 class="text-gray-600 text-sm sm:text-base truncate">${prod.title}</h3>
-                                    <!-- <p class="text-xs text-gray-500 mt-0.5 mb-2 max-w-full max-h-8 overflow-hidden ellipsis-2">${prod.summary != null ? prod.summary : ''}</p>-->
+                                <h3 class="text-[#16306c]/80 text-sm sm:text-base truncate">${prod.title}</h3>
+                                    <!-- <p class="text-xs text-[#16306c]/60 mt-0.5 mb-2 max-w-full max-h-8 overflow-hidden ellipsis-2">${prod.summary != null ? prod.summary : ''}</p>-->
                                                                     ${Array.isArray(prod.selected_features) && prod.selected_features.length ? `
                                         <div class="flex flex-wrap items-center gap-2 mb-3">
                                             ${prod.selected_features.map(item =>
                             item.feature === 'رنگ'
-                                ? `<div class="w-5 h-5 rounded-full border border-gray-300 shrink-0" style="background-color: ${item.value}" title="${item.value}"></div>`
-                                : `<span class="text-[11px] text-gray-500">${item.feature}: ${item.value}</span>`
+                                ? `<div class="w-5 h-5 rounded-full border border-[#fdb4d0] shrink-0" style="background-color: ${item.value}" title="${item.value}"></div>`
+                                : `<span class="text-[11px] text-[#16306c]/60">${item.feature}: ${item.value}</span>`
                         ).join('')}
                                         </div>
                                     ` : ''}
-                                <div class="w-full  bg-[#07563D] hover:bg-[#0B3F2F] text-whtie transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-white transition-all duration-300 group-hover:text-white flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
-                                    <input type="number" class="w-1/3 text-sm text-center outline-none text-white transition-all duration-300 group-hover:text-white in-fa" readonly value="${prod.quantity}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-white transition-all duration-300 group-hover:text-white flex justify-center items-center cursor-pointer" data-state="-">-</button>
+                                <div class="w-full flex gap-2 group items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300 addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
+                                    <input type="number" class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa" readonly value="${prod.quantity}">
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer" data-state="-">-</button>
                                 </div>
                             </div>
                             <div class="text-left shrink-0">
                                 ${Number(prod.primary_price || 0) > 0 && getProductPrice(prod) < Number(prod.primary_price || 0) && !isInquiryItem(prod)
-                                ? `<p class="text-gray-400 text-xs line-through in-fa">${Number(prod.primary_price).toLocaleString('fa-IR')}</p>` : ''}
-                                <p class="text-gray-600 text-sm sm:text-base in-fa price">${escapeCartHtml(getCartPriceLabel(prod))}</p>
-                                <p class="text-xs text-gray-400">${isFreeItem(prod) || isInquiryItem(prod) ? '' : 'تومان'}</p>
+                                ? `<p class="text-[#16306c]/50 text-xs line-through in-fa">${Number(prod.primary_price).toLocaleString('fa-IR')}</p>` : ''}
+                                <p class="text-[#16306c]/80 text-sm sm:text-base in-fa price">${escapeCartHtml(getCartPriceLabel(prod))}</p>
+                                <p class="text-xs text-[#16306c]/50">${isFreeItem(prod) || isInquiryItem(prod) ? '' : 'تومان'}</p>
                             </div>
                         `
                         if (parentCart) parentCart.append(element)
@@ -1071,20 +1072,20 @@ if (orderBasket) {
                 if (localPacks.length) {
                     localPacks.forEach((pack) => {
                         let element = document.createElement('div')
-                        element.classList = 'bg-[#00000] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-(--border-color) parentItem'
+                        element.classList = 'bg-white rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-[#fde6f1] parentItem'
                         element.innerHTML = `
                             <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
                                 <img src="${escapeCartHtml(imgPath + (pack.image || 'default.png'))}" class="size-full object-cover" alt="">
                             </div>
                             <div class="flex-1 min-w-0">
-                                <h3 class="text-gray-600 text-sm sm:text-base truncate mb-2">${escapeCartHtml(pack.title)}</h3>
+                                <h3 class="text-[#16306c]/80 text-sm sm:text-base truncate mb-2">${escapeCartHtml(pack.title)}</h3>
                                 <div class="w-full addPackToCartBtn" data-pack-id="${escapeCartHtml(pack.id)}" data-count="${Number(pack.count || 0)}"></div>
                             </div>
                             <div class="text-left shrink-0">
                                 ${Number(pack.primary_price || 0) > 0 && getPackPrice(pack) < Number(pack.primary_price || 0) && !isInquiryItem(pack)
-                                ? `<p class="text-gray-400 text-xs line-through in-fa">${Number(pack.primary_price).toLocaleString('fa-IR')}</p>` : ''}
-                                <p class="text-gray-600 text-sm sm:text-base in-fa price">${escapeCartHtml(getCartPriceLabel(pack))}</p>
-                                <p class="text-xs text-gray-400">${isFreeItem(pack) || isInquiryItem(pack) ? '' : 'تومان'}</p>
+                                ? `<p class="text-[#16306c]/50 text-xs line-through in-fa">${Number(pack.primary_price).toLocaleString('fa-IR')}</p>` : ''}
+                                <p class="text-[#16306c]/80 text-sm sm:text-base in-fa price">${escapeCartHtml(getCartPriceLabel(pack))}</p>
+                                <p class="text-xs text-[#16306c]/50">${isFreeItem(pack) || isInquiryItem(pack) ? '' : 'تومان'}</p>
                             </div>
                         `
                         if (parentCart) parentCart.append(element)
@@ -1102,9 +1103,9 @@ if (orderBasket) {
             popup.classList.remove('opacity-0')
             if (parentCart) {
                 parentCart.innerHTML = `
-                    <div class="w-full flex flex-col items-center justify-center gap-2 p-5 border border-gray-300 rounded-md cursor-pointer">
-                        <h2 class="text-center lg:text-lg font-bold text-gray-400">سبد خرید خالی است</h2>
-                        <svg class="w-[29px] h-[29px] text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <div class="w-full flex flex-col items-center justify-center gap-2 p-5 border border-[#fdb4d0] rounded-md cursor-pointer">
+                        <h2 class="text-center lg:text-lg font-bold text-[#16306c]/50">سبد خرید خالی است</h2>
+                        <svg class="w-[29px] h-[29px] text-[#16306c]/50" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
                         </svg>
@@ -1139,7 +1140,7 @@ if (orderBasket) {
     //     }
 
     //     const products = readCartProducts()
-    //     const packs = JSON.parse(localStorage.getItem('packs') || '[]')
+    //     const packs = JSON.parse(localStorage.getItem('nazpariPacks') || '[]')
 
     //     if (products.length === 0 && packs.length === 0) {
     //         popupFlag = false
