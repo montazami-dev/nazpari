@@ -9,13 +9,13 @@
                         vazir: ['Ketabyar', 'Tahoma', 'Arial', 'sans-serif']
                     },
                     colors: {
-                        brand: '#0b8f4d',
-                        brandDark: '#08733e',
-                        cream: '#f7f2e9',
-                        softGreen: '#edf6ed'
+                        brand: '#8A6BA3',
+                        brandDark: '#6F82B8',
+                        cream: '#F8F1FA',
+                        softGreen: '#EAF0FC'
                     },
                     boxShadow: {
-                        soft: '0 12px 40px rgba(20, 60, 35, .08)'
+                        soft: '0 12px 40px rgba(113, 136, 194, .12)'
                     }
                 }
             }
@@ -34,7 +34,7 @@
         .glass { background: rgba(255,255,255,.76); backdrop-filter: blur(12px); }
         .line-title::after {
             content: ""; display: block; width: 46px; height: 3px;
-            background: #0b8f4d; border-radius: 99px; margin: 10px auto 0;
+            background: #8A6BA3; border-radius: 99px; margin: 10px auto 0;
         }
         .hero-image { min-height: 420px; }
         @media (max-width: 768px) {
@@ -53,7 +53,7 @@
 
     
 <!-- Hero -->
-<section id="about" class="bg-cream overflow-hidden py-12 sm:py-16 lg:py-20">
+<section id="about" class="bg-gradient-to-br from-[#F8F1FA] via-[#F7F9FE] to-white overflow-hidden py-12 sm:py-16 lg:py-20">
     <div class="container-x">
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -87,7 +87,7 @@
             <!-- Left: Image -->
             <div class="order-1 lg:order-2 relative">
 
-                <div class="relative rounded-[30px] overflow-hidden bg-softGreen p-3 sm:p-4 shadow-soft">
+                <div class="relative rounded-[30px] overflow-hidden bg-gradient-to-br from-[#F0E8F7] to-[#EAF0FC] p-3 sm:p-4 shadow-soft">
 
                     @if($aboutUs?->image)
 
@@ -120,7 +120,7 @@
 
                     @else
 
-                        <div class="h-[300px] sm:h-[400px] lg:h-[460px] rounded-[22px] bg-[#E3EDE0] flex items-center justify-center">
+                        <div class="h-[300px] sm:h-[400px] lg:h-[460px] rounded-[22px] bg-[#EAF0FC] flex items-center justify-center">
                             <span class="text-slate-500 text-sm">تصویری برای نمایش ثبت نشده است.</span>
                         </div>
 
@@ -148,23 +148,23 @@
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <article class="rounded-2xl bg-[#f5faf4] p-7 text-center hover:-translate-y-1 transition shadow-sm">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#e0f1df] grid place-items-center text-2xl">📚</div>
+                <article class="rounded-2xl bg-[#F7F9FE] p-7 text-center hover:-translate-y-1 transition shadow-sm">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0E8F7] grid place-items-center text-2xl">📚</div>
                     <h3 class="font-bold mt-5">تنوع بالا</h3>
                     <p class="text-sm text-slate-500 leading-7 mt-3">از پرفروش‌ترین‌ها تا کتاب‌های تخصصی و جذاب.</p>
                 </article>
-                <article class="rounded-2xl bg-[#f5faf4] p-7 text-center hover:-translate-y-1 transition shadow-sm">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#e0f1df] grid place-items-center text-2xl">🚚</div>
+                <article class="rounded-2xl bg-[#F7F9FE] p-7 text-center hover:-translate-y-1 transition shadow-sm">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0E8F7] grid place-items-center text-2xl">🚚</div>
                     <h3 class="font-bold mt-5">ارسال سریع</h3>
                     <p class="text-sm text-slate-500 leading-7 mt-3">سفارش شما در کوتاه‌ترین زمان به دستتان می‌رسد.</p>
                 </article>
-                <article class="rounded-2xl bg-[#f5faf4] p-7 text-center hover:-translate-y-1 transition shadow-sm">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#e0f1df] grid place-items-center text-2xl">🛡️</div>
+                <article class="rounded-2xl bg-[#F7F9FE] p-7 text-center hover:-translate-y-1 transition shadow-sm">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0E8F7] grid place-items-center text-2xl">🛡️</div>
                     <h3 class="font-bold mt-5">اصالت کالا</h3>
                     <p class="text-sm text-slate-500 leading-7 mt-3">تلاش می‌کنیم خریدی مطمئن و باکیفیت داشته باشید.</p>
                 </article>
-                <article class="rounded-2xl bg-[#f5faf4] p-7 text-center hover:-translate-y-1 transition shadow-sm">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#e0f1df] grid place-items-center text-2xl">💬</div>
+                <article class="rounded-2xl bg-[#F7F9FE] p-7 text-center hover:-translate-y-1 transition shadow-sm">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0E8F7] grid place-items-center text-2xl">💬</div>
                     <h3 class="font-bold mt-5">پشتیبانی واقعی</h3>
                     <p class="text-sm text-slate-500 leading-7 mt-3">برای انتخاب و خرید، همیشه کنار شما هستیم.</p>
                 </article>
@@ -235,7 +235,7 @@
     <!-- Stats -->
     <section class="pb-16 sm:pb-20">
         <div class="container-x">
-            <div class="rounded-3xl bg-[#f8f3e9] p-7 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <div class="rounded-3xl bg-[#F3EFFA] p-7 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
                 <div><strong class="block text-2xl sm:text-3xl text-brand">+۵۰,۰۰۰</strong><span class="text-sm text-slate-500 mt-2 block">عنوان کتاب</span></div>
                 <div><strong class="block text-2xl sm:text-3xl text-brand">+۱۰,۰۰۰</strong><span class="text-sm text-slate-500 mt-2 block">مشتری راضی</span></div>
                 <div><strong class="block text-2xl sm:text-3xl text-brand">۹۸٪</strong><span class="text-sm text-slate-500 mt-2 block">ارسال موفق</span></div>
@@ -247,7 +247,7 @@
     <!-- CTA -->
     <section id="contact" class="pb-16 sm:pb-20">
         <div class="container-x">
-            <div class="rounded-[28px] bg-gradient-to-l from-[#eaf5e9] to-[#f8f2e7] p-8 sm:p-12 text-center">
+            <div class="rounded-[28px] bg-gradient-to-l from-[#EAF0FC] to-[#F3EFFA] p-8 sm:p-12 text-center">
                 <div class="text-4xl">📖</div>
                 <h2 class="mt-4 text-2xl sm:text-3xl font-bold">کتاب بعدی‌تان را پیدا کنید</h2>
                 <p class="mt-3 text-sm sm:text-base text-slate-600">یک کتاب خوب شاید شروع یک مسیر تازه باشد.</p>

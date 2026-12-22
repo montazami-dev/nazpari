@@ -15,6 +15,8 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
+
     </style>
     <title>@yield('title')</title>
     <script>
@@ -35,7 +37,7 @@
     </script>
 </head>
 
-<body>
+<body class='select-none'>
    <header id="mainHeader"
     class="sticky top-0 z-[9999] -mb-20 {{ Route::is('home') ? 'bg-transparent' : 'bg-white' }} transition-all duration-300">
         @if(!empty($setting['topBanner']))
@@ -79,6 +81,10 @@
                         class="relative text-sm {{ Route::is('category.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
                         دسته‌بندی‌ها
                     </a>
+                    <a href="{{ route('brand.index') }}"
+                        class="relative text-sm {{ Route::is('brand.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
+                        برند ها
+                    </a>
 
                     <a href="{{ route('contactUs.create') }}"
                         class="relative text-sm {{ Route::is('contactUs.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
@@ -92,6 +98,7 @@
                     <a href="{{ route('home') }}" class="relative text-sm font-semibold text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]">خانه</a>
                     <a href="{{ route('product.index') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">محصولات</a>
                     <a href="{{ route('category.index') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">دسته‌بندی‌ها</a>
+                    <a href="{{ route('brand.index') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">برند ها</a>
                     <a href="{{ route('contactUs.create') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">تماس با ما</a>
                     <a href="{{ route('aboutUs.clientList') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">درباره ما</a>
                 </nav>
@@ -179,6 +186,11 @@
                         دسته‌بندی‌ها
                     </a>
 
+                    <a href="{{ route('brand.index') }}"
+                        class="relative text-sm {{ Route::is('brand.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
+                        برند ها
+                    </a>
+
                     <a href="{{ route('contactUs.create') }}"
                         class="relative text-sm {{ Route::is('contactUs.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
                         تماس با ما
@@ -262,14 +274,15 @@
                     <a href="{{ route('home') }}" class="flex h-full w-2/3 items-center justify-center">
                         <img src="{{ asset('storage/' . ( isset($setting['logo']) ? $setting['logo'] : 'default.png' )) }}" alt="شهر پشم" class="h-full w-full object-contain">
                     </a>
-                    <button type="button" onclick="hamburger_menu('close')" class="absolute left-4 top-6 text-2xl" aria-label="بستن منو">×</button>
+                    <!-- <button type="button" onclick="hamburger_menu('close')" class="absolute left-4 top-6 text-2xl" aria-label="بستن منو">×</button> -->
                 </div>
                 <nav class="flex w-11/12 flex-col gap-3">
-                    <a href="{{ route('home') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">صفحه اصلی</a>
-                    <a href="{{ route('product.index') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">محصولات</a>
-                    <a href="{{ route('category.index') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">دسته‌بندی‌ها</a>
-                    <a href="{{ route('contactUs.create') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">تماس با ما</a>
-                    <a href="{{ route('aboutUs.clientList') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">درباره ما</a>
+                    <a href="{{ route('home') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">صفحه اصلی</a>
+                    <a href="{{ route('product.index') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">محصولات</a>
+                    <a href="{{ route('category.index') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">دسته‌بندی‌ها</a>
+                    <a href="{{ route('brand.index') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">برند ها</a>
+                    <a href="{{ route('contactUs.create') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">تماس با ما</a>
+                    <a href="{{ route('aboutUs.clientList') }}" class="w-full rounded-xl bg-[#e6d9f1] px-4 py-3 font-bold text-black">درباره ما</a>
                 </nav>
             </div>
         </div>

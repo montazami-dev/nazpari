@@ -1,4 +1,5 @@
 @extends('admin.app.dashboard')
+@section('title','لیست رضایت مشتری')
 @section('content')
 
 <div class="w-full px-4 py-4">

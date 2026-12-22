@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title','edit brand')
+@section('title','ویرایش برند')
 @section('content')
 
 <style>

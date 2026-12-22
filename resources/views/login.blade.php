@@ -9,7 +9,7 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script src="{{asset('js/tailwind.js')}}"></script>
 
-    <title>ورود | شهرپشم</title>
+    <title>ورود | نازپری</title>
     <style>
         input {
             transition: all 0.3s ease;

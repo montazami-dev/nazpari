@@ -8,6 +8,7 @@ use App\Models\category;
 use App\Models\package_attribute;
 use App\Models\product;
 use App\Models\product_attributes;
+use App\Models\brand;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -189,10 +190,8 @@ class CategoryController extends Controller
 
     public function relatedProducts(category $category)
     {
-        // return $category;
-        // $logo = logo::first();
-        // $services = service::all();
         $categories = category::with('products')->has('products')->get();
+        $brands = brand::with('products')->get();
         $products = $category->products;
         foreach ($products as $product) {
             if ($product->media->isNotEmpty()) {
@@ -213,6 +212,7 @@ class CategoryController extends Controller
             'currentCat' => $category,
             'categories' => $categories,
             'products' => $products,
+            'brands' => $brands,
             'setting' => $setting
         ]);
     }

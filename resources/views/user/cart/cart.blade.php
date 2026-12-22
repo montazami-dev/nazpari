@@ -1,10 +1,10 @@
 @extends('app.document')
-@section('title', 'شهرپشم | سبد خرید')
+@section('title', 'نازپری | سبد خرید')
 @section('content')
         <!-- Header -->
         <header class="bg-white border-b border-gray-100 mt-20">
             <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-                <a href="{{ route('home') }}" class="text-lg font-bold text-gray-800">شهرپشم</a>
+                <a href="{{ route('home') }}" class="text-lg font-bold text-gray-800">نازپری</a>
             
             </div>
         </header>

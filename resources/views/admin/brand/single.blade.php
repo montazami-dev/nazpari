@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title','profile')
+@section('title','سینگل برند')
 @section('content')
 
 <style>

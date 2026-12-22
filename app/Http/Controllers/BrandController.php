@@ -59,6 +59,12 @@ class BrandController extends Controller
         return view('admin.brand.list',['brands'=>$brands , 'setting' => $setting]);
         dd('list');
     }
+    public function index(){
+        $brands=brand::all();
+        $setting=homeSetting::document();
+        return view('user.brand.index',['brands'=>$brands , 'setting' => $setting]);
+        dd('index');
+    }
     public function single(brand $brand){
         $setting=homeSetting::document();
         return view('admin.brand.single',['brand'=>$brand ,'setting' => $setting]);
@@ -131,6 +137,35 @@ class BrandController extends Controller
             'data' => [
                 'files' => $uploadedFiles,
             ],
+        ]);
+    }
+
+    public function relatedProducts(brand $brand)
+    {
+        $brands = brand::with('products')->get();
+        $categories = category::all();
+        $products = $brand->products;
+        foreach ($products as $product) {
+            if ($product->media->isNotEmpty()) {
+                foreach ($product->media as $media) {
+                    if ($media['is_main']) {
+                        $product['image'] = $media['media_path'];
+                        break;
+                    } else {
+                        $product['image'] = 'default.jpg';
+                    }
+                }
+            } else {
+                $product['image'] = 'default.jpg';
+            }
+        }
+        $setting = homeSetting::document();
+        return view('user.product.index', [
+            'currentbrand' => $brand,
+            'categories' => $categories,
+            'brands' => $brands,
+            'products' => $products,
+            'setting' => $setting
         ]);
     }
 }

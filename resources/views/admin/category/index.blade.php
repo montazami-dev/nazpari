@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | لیست دسته‌بندی‌ها')
+@section('title', 'نازپری | لیست دسته‌بندی‌ها')
 
 @section('content')
     <style>

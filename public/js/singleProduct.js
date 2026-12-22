@@ -1,3 +1,4 @@
+
 function escapeSingleHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
@@ -12,7 +13,7 @@ function toggleCurrencyUnit(priceEl, hide) {
     }
 }
 
-let localProducts = JSON.parse(localStorage.getItem('shahrpashProducts') || '[]');
+let localProducts = JSON.parse(localStorage.getItem('nazpariProducts') || '[]');
 let addToCartBtns = document.querySelectorAll('.addToCartBtns');
 
 const hasFeatureSelector = !!document.getElementById('productFeatureSelector');
@@ -60,7 +61,7 @@ if (!hasFeatureSelector) {
                 btn.innerHTML = `
                     <a href="tel:${phone}"
                        aria-label="${safeLabel}" title="${safeLabel}"
-                       class="w-full h-full px-4 bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl transition-all duration-300 cursor-pointer">
+                       class="w-full h-full px-4 bg-[#fde6f1] flex gap-2 justify-center items-center rounded-xl transition-all duration-300 cursor-pointer">
                         <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">${safeLabel}</span>
                     </a>
                 `;
@@ -68,7 +69,7 @@ if (!hasFeatureSelector) {
                 const label = 'ناموجود';
                 btn.innerHTML = `
                     <button type="button" disabled aria-label="${label}" title="${label}"
-                        class="w-full px-4 h-full bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 cursor-not-allowed opacity-50">
+                        class="w-full px-4 h-full bg-[#fde6f1] flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 cursor-not-allowed opacity-50">
                         <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">${label}</span>
                     </button>
                 `;
@@ -98,13 +99,13 @@ allVariants.forEach(variant => {
     variant.addEventListener('click', () => {
 
         allVariants.forEach(vari => {
-            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-blue-500');
-            vari.classList.add('ring-1', 'ring-offset-5', 'ring-gray-300');
+            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-[#ec4899]');
+            vari.classList.add('ring-1', 'ring-offset-5', 'ring-[#fdb4d0]');
             vari.innerHTML = '';
         });
 
-        variant.classList.remove('ring-1', 'ring-offset-5', 'ring-gray-300');
-        variant.classList.add('ring-4', 'ring-offset-2', 'ring-blue-500');
+        variant.classList.remove('ring-1', 'ring-offset-5', 'ring-[#fdb4d0]');
+        variant.classList.add('ring-4', 'ring-offset-2', 'ring-[#ec4899]');
 
         variant.innerHTML = `
             <svg class="size-5 text-white" aria-hidden="true"

@@ -1,4 +1,5 @@
 @extends('admin.app.dashboard')
+@section('title','ایجاد استوری')
 
 @section('content')
 

@@ -6,15 +6,18 @@ use App\Models\story;
 use App\Models\main_story;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\classes\homeSetting;
 
 class StoryController extends Controller
 {
     public function create()
     {
         $main_story = main_story::all();
+        $setting=homeSetting::document();
 
         return view('admin.story.create', [
-            'main_story' => $main_story
+            'main_story' => $main_story,
+            'setting' => $setting,
         ]);
     }
 
@@ -91,10 +94,12 @@ class StoryController extends Controller
     public function edit(story $story)
     {
         $main_stories = main_story::all();
+        $setting=homeSetting::document();
 
         return view('admin.story.edit', [
             'story' => $story,
-            'main_stories' => $main_stories
+            'main_stories' => $main_stories,
+            'setting' => $setting,
         ]);
     }
 
@@ -177,13 +182,15 @@ class StoryController extends Controller
     public function index()
     {
         $stories = story::all();
+        $setting=homeSetting::document();
 
         foreach ($stories as $story) {
             $story->main_story;
         }
 
         return view('admin.story.index', [
-            'stories' => $stories
+            'stories' => $stories,
+            'setting' => $setting
         ]);
     }
 }

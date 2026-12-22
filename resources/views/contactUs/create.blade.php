@@ -6,7 +6,7 @@
     <div class="fixed -top-5 invisible opacity-0 right-1/2 translate-x-1/2 w-2/3 z-999999 transition-all duration-500 ease-in-out"
         id="message"></div>
 
-    <div dir="rtl" class="min-h-screen bg-gradient-to-b from-[#EDF5F0] via-[#F7FAF8] to-white py-8 lg:py-14 mt-20">
+    <div dir="rtl" class="min-h-screen bg-gradient-to-b from-[#F8F1FA] via-[#F7F9FE] to-white py-8 lg:py-14 mt-20">
 
         <div class="max-w-6xl w-11/12 mx-auto">
 
@@ -18,13 +18,13 @@
                     <form action="{{ route('contactUs.store') }}" method="post">
                         @csrf
 
-                        <div class="bg-white rounded-3xl border border-[#E4EDE7] shadow-[0_12px_40px_rgba(30,63,52,0.07)] overflow-hidden">
+                        <div class="bg-white rounded-3xl border border-[#E9E5F2] shadow-[0_12px_40px_rgba(113,136,194,0.10)] overflow-hidden">
 
                             {{-- Form Header --}}
                             <div class="px-6 lg:px-9 py-6 border-b border-gray-100 flex items-center gap-3">
 
-                                <div class="w-11 h-11 rounded-xl bg-[#E9F3EB] flex items-center justify-center">
-                                    <svg class="w-5 h-5 text-[#286044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-11 h-11 rounded-xl bg-[#F3EAF7] flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-[#79618F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                             d="M8 7h8M8 11h8M8 15h4m-9 6V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3z" />
                                     </svg>
@@ -49,13 +49,13 @@
                                     {{-- Phone --}}
                                     <div>
                                         <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#79A989]"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B99ACB]"></span>
                                             شماره تماس
                                         </label>
 
                                         <div class="relative">
 
-                                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#6AA28D]">
+                                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#8D9FCB]">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                                         d="M3 5a2 2 0 0 1 2-2h3l2 5-2 1.5a16 16 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5z" />
@@ -64,7 +64,7 @@
 
                                             <input type="tel" name="phoneNumber" id="phoneNumber"
                                                 placeholder="09123456789" title="شماره تماس" required dir="ltr"
-                                                class="w-full bg-[#F4F8F5] border border-[#E2ECE4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition focus:border-[#6AA28D] focus:bg-white focus:ring-4 focus:ring-[#6AA28D]/10 placeholder:text-gray-400">
+                                                class="w-full bg-[#F6F4FA] border border-[#E5E7F4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition focus:border-[#8D9FCB] focus:bg-white focus:ring-4 focus:ring-[#8D9FCB]/10 placeholder:text-gray-400">
 
                                         </div>
                                     </div>
@@ -72,13 +72,13 @@
                                     {{-- Title --}}
                                     <div>
                                         <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#79A989]"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B99ACB]"></span>
                                             عنوان درخواست
                                         </label>
 
                                         <div class="relative">
 
-                                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#6AA28D]">
+                                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#8D9FCB]">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                                         d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
@@ -88,7 +88,7 @@
                                             <input type="text" name="title"
                                                 placeholder="موضوع تیکت را وارد کنید"
                                                 required
-                                                class="w-full bg-[#F4F8F5] border border-[#E2ECE4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition focus:border-[#6AA28D] focus:bg-white focus:ring-4 focus:ring-[#6AA28D]/10 placeholder:text-gray-400">
+                                                class="w-full bg-[#F6F4FA] border border-[#E5E7F4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition focus:border-[#8D9FCB] focus:bg-white focus:ring-4 focus:ring-[#8D9FCB]/10 placeholder:text-gray-400">
 
                                         </div>
                                     </div>
@@ -96,13 +96,13 @@
                                     {{-- Description --}}
                                     <div>
                                         <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#79A989]"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B99ACB]"></span>
                                             توضیحات درخواست
                                         </label>
 
                                         <div class="relative">
 
-                                            <span class="absolute right-4 top-4 text-[#6AA28D]">
+                                            <span class="absolute right-4 top-4 text-[#8D9FCB]">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
                                                         d="M8 10h8m-8 4h5m-9 6 1.5-4.5A8 8 0 1 1 12 20H4z" />
@@ -112,7 +112,7 @@
                                             <textarea name="description" rows="7"
                                                 placeholder="پیام خود را با جزئیات اینجا بنویسید..."
                                                 required
-                                                class="w-full bg-[#F4F8F5] border border-[#E2ECE4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition resize-y focus:border-[#6AA28D] focus:bg-white focus:ring-4 focus:ring-[#6AA28D]/10 placeholder:text-gray-400"></textarea>
+                                                class="w-full bg-[#F6F4FA] border border-[#E5E7F4] rounded-xl pr-12 pl-4 py-4 text-sm text-gray-700 outline-none transition resize-y focus:border-[#8D9FCB] focus:bg-white focus:ring-4 focus:ring-[#8D9FCB]/10 placeholder:text-gray-400"></textarea>
 
                                         </div>
                                     </div>
@@ -121,19 +121,19 @@
                             </div>
 
                             {{-- Verification Section --}}
-                            <div class="px-6 lg:px-8 py-6 bg-gradient-to-br from-[#F3F8F4] to-[#EAF3EC] border-t border-[#E2ECE4]">
+                            <div class="px-6 lg:px-8 py-6 bg-gradient-to-br from-[#F8F0F8] to-[#EAF0FC] border-t border-[#E5E7F4]">
 
                                 <div class="mb-4">
 
                                     <div class="flex items-center gap-2 mb-1">
-                                        <span class="w-2 h-2 rounded-full bg-[#397453]"></span>
+                                        <span class="w-2 h-2 rounded-full bg-[#7188C2]"></span>
 
-                                        <p class="text-sm font-bold text-[#254B38]">
+                                        <p class="text-sm font-bold text-[#596C9D]">
                                             تأیید شماره تماس
                                         </p>
                                     </div>
 
-                                    <p class="text-xs text-[#84988B] leading-6">
+                                    <p class="text-xs text-[#9298B2] leading-6">
                                         برای ثبت درخواست، ابتدا شماره تماس خود را با کد پیامکی تأیید کنید.
                                     </p>
 
@@ -144,7 +144,7 @@
                                     {{-- Verification Code --}}
                                     <div class="relative flex-1">
 
-                                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#6AA28D]">
+                                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#8D9FCB]">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-width="1.8" stroke-linecap="round"
@@ -160,7 +160,7 @@
                                             maxlength="6"
                                             inputmode="numeric"
                                             autocomplete="one-time-code"
-                                            class="w-full min-h-[54px] pr-12 pl-4 rounded-2xl border border-[#DCE8DF] bg-white text-center text-sm font-bold tracking-[0.35em] text-[#254B38] placeholder:text-[#A3B3A8] placeholder:tracking-normal outline-none transition-all duration-300 focus:border-[#397453] focus:ring-4 focus:ring-[#397453]/10 hover:border-[#A9C6B1]">
+                                            class="w-full min-h-[54px] pr-12 pl-4 rounded-2xl border border-[#E5E7F4] bg-white text-center text-sm font-bold tracking-[0.35em] text-[#596C9D] placeholder:text-[#A6A9BC] placeholder:tracking-normal outline-none transition-all duration-300 focus:border-[#7188C2] focus:ring-4 focus:ring-[#7188C2]/10 hover:border-[#AAB9E0]">
 
                                     </div>
 
@@ -168,7 +168,7 @@
                                     <button type="button"
                                         id="countDown"
                                         onclick="sendCode(this)"
-                                        class="min-h-[54px] sm:min-w-[180px] flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-[#BFD7C5] text-[#286044] text-sm font-bold shadow-sm hover:bg-[#E4F0E7] hover:border-[#8EB99A] active:scale-[0.98] transition-all duration-300 cursor-pointer">
+                                        class="min-h-[54px] sm:min-w-[180px] flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-[#D5C7E4] text-[#79618F] text-sm font-bold shadow-sm hover:bg-[#F0E8F7] hover:border-[#AAB9E0] active:scale-[0.98] transition-all duration-300 cursor-pointer">
 
                                         <svg class="w-5 h-5 shrink-0" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
@@ -185,7 +185,7 @@
                                     <button type="submit"
                                         id="submitButton"
                                         disabled
-                                        class="min-h-[54px] sm:min-w-[135px] flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#1E3F34] to-[#397453] text-white text-sm font-bold shadow-md shadow-[#1E3F34]/15 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-y-0">
+                                        class="min-h-[54px] sm:min-w-[135px] flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#52658F] to-[#7188C2] text-white text-sm font-bold shadow-md shadow-[#52658F]/15 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-y-0">
 
                                         ثبت درخواست
 
@@ -209,16 +209,16 @@
                 <div class="lg:col-span-2 order-2 space-y-5">
 
                     {{-- Contact Card --}}
-                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#E4F0E7] to-[#F2F7F2] border border-[#DCEADF] p-6 lg:p-7">
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F0E8F7] to-[#F2F4FC] border border-[#E5E7F4] p-6 lg:p-7">
 
-                        <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-[#A7CBAE]/20"></div>
+                        <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-[#B9A5D2]/20"></div>
 
                         <div class="relative">
 
                             <div class="flex items-center gap-3 mb-6">
 
                                 <div class="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center">
-                                    <svg class="w-5 h-5 text-[#286044]" fill="none" stroke="currentColor"
+                                    <svg class="w-5 h-5 text-[#79618F]" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                             d="M3 5a2 2 0 0 1 2-2h3l2 5-2 1.5a16 16 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5z" />
@@ -226,11 +226,11 @@
                                 </div>
 
                                 <div>
-                                    <h3 class="font-bold text-[#1E3F34]">
+                                    <h3 class="font-bold text-[#52658F]">
                                         {{$setting['contactUsTitle'] ?? 'با ما در ارتباط باشید'}}
                                     </h3>
 
-                                    <p class="text-xs text-[#779282] mt-1">
+                                    <p class="text-xs text-[#818BAA] mt-1">
                                         {{$setting['contactUsSubTitle'] ?? 'برای ارسال انتقادات خود فرم را پر کنید'}}
                                     </p>
                                 </div>
@@ -242,8 +242,8 @@
                                 {{-- Phone --}}
                                 <div class="flex items-center gap-3 bg-white/80 rounded-2xl p-4 border border-white">
 
-                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-[#EAF3EB] flex items-center justify-center">
-                                        <svg class="w-5 h-5 text-[#397453]" fill="none"
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-[#EAF0FC] flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-[#7188C2]" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                 d="M3 5a2 2 0 0 1 2-2h3l2 5-2 1.5a16 16 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5z" />
@@ -252,7 +252,7 @@
 
                                     <div class="min-w-0">
                                         <p class="text-xs text-gray-400 mb-1">شماره تماس</p>
-                                        <p class="text-sm font-semibold text-[#254B38]" dir="ltr">
+                                        <p class="text-sm font-semibold text-[#596C9D]" dir="ltr">
                                             {{$setting['contactUsPhoneNumber'] ?? '09123456789'}}
                                         </p>
                                     </div>
@@ -262,8 +262,8 @@
                                 {{-- Email --}}
                                 <div class="flex items-center gap-3 bg-white/80 rounded-2xl p-4 border border-white">
 
-                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-[#EAF3EB] flex items-center justify-center">
-                                        <svg class="w-5 h-5 text-[#397453]" fill="none"
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-[#EAF0FC] flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-[#7188C2]" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                 d="M3 7l9 6 9-6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
@@ -272,7 +272,7 @@
 
                                     <div class="min-w-0">
                                         <p class="text-xs text-gray-400 mb-1">ایمیل</p>
-                                        <p class="text-sm font-semibold text-[#254B38] break-all">
+                                        <p class="text-sm font-semibold text-[#596C9D] break-all">
                                             {{$setting['contactUsEmail'] ?? 'example@gamil.com'}}
                                         </p>
                                     </div>
@@ -307,7 +307,7 @@
             countDown.classList.toggle('cursor-pointer', enabled);
             countDown.removeAttribute('dir');
             countDown.innerHTML = enabled ? text : `
-                <div class="size-8 mx-auto border-2 border-[#397453] border-t-transparent rounded-full animate-spin"></div>
+                <div class="size-8 mx-auto border-2 border-[#7188C2] border-t-transparent rounded-full animate-spin"></div>
             `;
         }
 
