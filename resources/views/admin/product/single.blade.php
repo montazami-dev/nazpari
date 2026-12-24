@@ -25,7 +25,7 @@
         <nav class="flex flex-row items-center text-xs lg:text-base">
             <div>
                 <a href="{{ route('home') }}" class="leading-[2.17]">
-                    <span class="border-b border-[#bdd1f3] lg:border-none text-[#16306c]">طبابوک</span>
+                    <span class="border-b border-[#bdd1f3] lg:border-none text-[#16306c]">نازپری</span>
                     <span class="mx-3 text-[#16306c]">/</span>
                 </a>
             </div>
@@ -279,7 +279,7 @@
 
                             <div class="flex flex-row items-start gap-4 py-4 border-b border-[#fde6f1]">
                                 <div class="size-6 rounded-full bg-[#ec4899] mt-[5px]"></div>
-                                <h3 class="leading-[2.15] mb-1">طبابوک</h3>
+                                <h3 class="leading-[2.15] mb-1">نازپری</h3>
                             </div>
 
                             <div class="py-4 products" data-product-id="{{ $product->id }}">
