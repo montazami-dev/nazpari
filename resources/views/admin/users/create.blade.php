@@ -1,6 +1,6 @@
 
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | ایجاد کاربر')
+@section('title', 'نازپری | ایجاد کاربر')
 
 @section('content')
 <div class="max-w-5xl mx-auto mt-5 lg:mt-8 px-3 lg:px-5 pb-8">

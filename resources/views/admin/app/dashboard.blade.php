@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url('css/style.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ url('css/MultiSelect.css') }}" type="text/css">
     <title>@yield('title')</title>
-    <link rel="shortcut icon" href="{{ asset('logo/faveicon.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('storage/'.$setting['logo']) }}" type="image/x-icon">
     <script src="{{ asset('js/tailwind.js') }}"></script>
     <script src="{{ asset('js/jquery.js') }}"></script>
     <link rel="stylesheet" href="{{ url('css/jodit.css') }}" type="text/css">

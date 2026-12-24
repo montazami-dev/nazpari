@@ -59,7 +59,18 @@
         <script>
                 window.currentPage = 'cart'
                 window.footerPhone = @json($setting['footerPhone'] ?? '');
+
+                // --- migration: old localStorage keys -> new keys ---
+                (function () {
+                    const map = { products: 'nazpariProducts', packs: 'nazpariPacks' };
+                    Object.entries(map).forEach(([oldKey, newKey]) => {
+                        const oldVal = localStorage.getItem(oldKey);
+                        if (oldVal !== null && localStorage.getItem(newKey) === null) {
+                            localStorage.setItem(newKey, oldVal);
+                        }
+                        if (oldVal !== null) localStorage.removeItem(oldKey);
+                    });
+                })();
         </script>
 <script src="{{ asset('js/cartPage.js') }}"></script>
 @endsection
-        

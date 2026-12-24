@@ -1,4 +1,3 @@
-```blade
 @extends('app.document')
 
 @section('title', 'برند ها')
@@ -54,4 +53,3 @@
 </div>
 
 @endsection
-```

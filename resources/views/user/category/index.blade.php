@@ -1,4 +1,3 @@
-
 @extends('app.document')
 
 @section('title', 'دسته بندی ها')
