@@ -310,7 +310,6 @@
                                 {{ $order->time . ' | ' . $order->date }}</td>
                             <td class="px-4 py-3 whitespace-nowrap in-fa" style="color: var(--ecommerce-text);">
                                 <div>{{ number_format($orderTotal) }} تومان</div>
-                                <div class="mt-1 text-xs" style="color: var(--ecommerce-primary);">تخفیف: {{ number_format($orderDiscount) }} تومان</div>
                             </td>
                             <td class="px-4 py-3">
                                 <span
@@ -840,10 +839,65 @@
             return 'محصول';
         }
 
+        // قیمت‌های ذخیره‌شده در خود سبد خرید، مبنای محاسبه فاکتور هستند.
+        function hasPriceValue(value) {
+            return value !== null && value !== undefined && value !== '' &&
+                Number.isFinite(toNumber(value)) && toNumber(value) >= 0;
+        }
+
+        function getInvoiceCartPrices(item) {
+            var quantity = Math.max(0, toNumber(item.quantity));
+            var lineTotal = hasPriceValue(item.line_total) ? toNumber(item.line_total) : null;
+            var unitPrice = null;
+
+            if (hasPriceValue(item.unit_price)) {
+                unitPrice = toNumber(item.unit_price);
+            } else if (hasPriceValue(item.secendary_price)) {
+                unitPrice = toNumber(item.secendary_price);
+            } else if (hasPriceValue(item.secondary_price)) {
+                unitPrice = toNumber(item.secondary_price);
+            } else if (lineTotal !== null && quantity > 0) {
+                unitPrice = lineTotal / quantity;
+            } else {
+                unitPrice = getUnitPrice(item);
+            }
+
+            if (lineTotal === null) {
+                lineTotal = unitPrice * quantity;
+            } else if (
+                quantity > 0 &&
+                !hasPriceValue(item.unit_price) &&
+                !hasPriceValue(item.secendary_price) &&
+                !hasPriceValue(item.secondary_price)
+            ) {
+                unitPrice = lineTotal / quantity;
+            }
+
+            var originalPrice = hasPriceValue(item.primary_price)
+                ? toNumber(item.primary_price)
+                : getOriginalPrice(item, unitPrice);
+
+            if (originalPrice < unitPrice) {
+                originalPrice = unitPrice;
+            }
+
+            var originalLineTotal = originalPrice * quantity;
+            var discount = Math.max(0, originalLineTotal - lineTotal);
+
+            return {
+                quantity: quantity,
+                unitPrice: unitPrice,
+                originalPrice: originalPrice,
+                lineTotal: lineTotal,
+                originalLineTotal: originalLineTotal,
+                discount: discount
+            };
+        }
+
         function fillInvoiceProducts(carts) {
             var tbody = document.getElementById('previewProducts');
             tbody.innerHTML = '';
-            var totals = { original: 0, final: 0 };
+            var totals = { original: 0, final: 0, discount: 0 };
 
             if (carts.length === 0) {
                 tbody.innerHTML =
@@ -857,20 +911,19 @@
                 if (title === '-' && item.product) {
                     title = item.product.title || '-';
                 }
-                var quantity = toNumber(item.quantity);
-                var unitPrice = getUnitPrice(item);
-                var originalPrice = getOriginalPrice(item, unitPrice);
-                var lineTotal = quantity * unitPrice;
-                totals.original += quantity * originalPrice;
-                totals.final += lineTotal;
+
+                var prices = getInvoiceCartPrices(item);
+                totals.original += prices.originalLineTotal;
+                totals.final += prices.lineTotal;
+                totals.discount += prices.discount;
 
                 var columns = [
                     [toFaNum(i + 1), 'p-3 text-center'],
                     [title, 'p-3'],
                     [getItemType(item), 'p-3'],
-                    [toFaNum(quantity), 'p-3 text-center'],
-                    [formatPrice(unitPrice), 'p-3 text-left'],
-                    [formatPrice(lineTotal), 'p-3 text-left']
+                    [toFaNum(prices.quantity), 'p-3 text-center'],
+                    [formatPrice(prices.unitPrice), 'p-3 text-left'],
+                    [formatPrice(prices.lineTotal), 'p-3 text-left']
                 ];
                 var tr = document.createElement('tr');
                 tr.className = 'border-b';
@@ -888,14 +941,17 @@
         }
 
         function fillInvoiceTotals(data, totals) {
-            var productsTotal = totals.final;
-            var shipping = toNumber(data.shipping_cost);
-            var payable = toNumber(data.cost);
-            var discount = productsTotal + shipping - payable;
-            if (discount < 0) {
-                discount = 0;
-            }
-            setInvoiceText('previewSubtotal', formatPrice(productsTotal) + ' تومان');
+            var shipping = Math.max(0, toNumber(data.shipping_cost));
+            var payable = hasPriceValue(data.cost)
+                ? toNumber(data.cost)
+                : totals.final + shipping;
+
+            // تخفیف محصولات جدا از تخفیف احتمالی کل سفارش محاسبه می‌شود.
+            var productDiscount = Math.max(0, toNumber(totals.discount));
+            var orderLevelDiscount = Math.max(0, totals.final + shipping - payable);
+            var discount = productDiscount + orderLevelDiscount;
+
+            setInvoiceText('previewSubtotal', formatPrice(totals.original) + ' تومان');
             setInvoiceText('previewDiscount', formatPrice(discount) + ' تومان');
             setInvoiceText('previewShipping', formatPrice(shipping) + ' تومان');
             setInvoiceText('previewTotal', formatPrice(payable) + ' تومان');

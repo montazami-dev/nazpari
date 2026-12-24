@@ -308,7 +308,7 @@
                 <div class="mt-5 mb-3">
                     <div class="w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] transition-all duration-300 mb-5">
                         <div
-                            class="relative w-full rounded-2xl bg-gradient-to-br from-indigo-800 via-indigo-700 to-purple-800 p-5 sm:p-6 text-white shadow-2xl card-glow overflow-hidden transition hover:shadow-indigo-500/30 duration-300">
+                            class="relative w-full rounded-2xl bg-gradient-to-br from-[#ebaaf3] via-[#b661ce] to-[#000000] p-5 sm:p-6 text-white shadow-2xl card-glow overflow-hidden transition hover:shadow-indigo-500/30 duration-300">
                             <!-- محتوای کارت -->
                             <div class="relative z-10 h-full flex flex-col justify-between">
                                 <!-- ردیف بالا: لوگو و تراشه -->
@@ -316,13 +316,13 @@
                                     <div class="flex items-center gap-2">
                                         <div
                                             class="size-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
-                                            <span class="text-sm font-bold text-white/90">
+                                            <span class="text-sm font-bold text-white/90 ">
                                                 <img src="{{ asset('img/bank.png') }}" class="size-10 rounded-full"
                                                     alt="">
                                             </span>
                                         </div>
                                         <span class="text-sm font-bold tracking-wide text-white/90">
-                                            بانک ملی
+                                            بانک ملت
                                         </span>
                                     </div>
                                     <div
@@ -345,7 +345,7 @@
                                             کارت</p>
                                         <div
                                             class="card-number text-base sm:text-lg md:text-xl font-medium text-white/95 drop-shadow-sm">
-                                            6037 9982 6954 0653
+                                            6104337399023769
                                         </div>
                                     </div>
                                     <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('6037998269540653')"
@@ -357,7 +357,7 @@
 
                                 </div>
                                 <!-- شماره شبا -->
-                                <div class="w-full flex items-end justify-between">
+                                <!-- <div class="w-full flex items-end justify-between">
                                     <div class="mt-2 sm:mt-3">
                                         <p class="text-[10px] sm:text-xs text-white/60 uppercase tracking-wider mb-0.5">
                                             شماره
@@ -376,14 +376,14 @@
                                             d="M9 8v3a1 1 0 0 1-1 1H5m11 4h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1m4 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.13a1 1 0 0 1 .24-.65L7.7 8.35A1 1 0 0 1 8.46 8H13a1 1 0 0 1 1 1Z" />
                                     </svg>
 
-                                </div>
+                                </div> -->
                                 <!-- ردیف پایین: نام، تاریخ انقضا و شتاب -->
                                 <div class="flex items-end justify-between mt-2 sm:mt-3">
                                     <div>
                                         <p class="text-[9px] sm:text-[10px] text-white/50 uppercase tracking-wider">به نام
                                         </p>
                                         <p class="text-sm sm:text-base font-medium text-white/90 tracking-wide">
-                                            فریده میرغفاری مرزآباد
+                                           لیلا زینال‌زاده
                                         </p>
                                     </div>
 
@@ -739,11 +739,23 @@
             const discountButton = document.getElementById('checkCodeButton');
             const discountCheckbox = document.getElementById('addDiscuntCode');
 
+            // --- migration: old localStorage keys -> new keys ---
+            (function () {
+                const map = { shahrpashProducts: 'nazpariProducts', packs: 'nazpariPacks' };
+                Object.entries(map).forEach(([oldKey, newKey]) => {
+                    const oldVal = localStorage.getItem(oldKey);
+                    if (oldVal !== null && localStorage.getItem(newKey) === null) {
+                        localStorage.setItem(newKey, oldVal);
+                    }
+                    if (oldVal !== null) localStorage.removeItem(oldKey);
+                });
+            })();
+
             const isAuthenticated = @json(Auth::check());
             const SHIPPING_BASE = Number(@json((float) ($setting['initialPrice'] ?? 0)));
             const SHIPPING_PER_KG = Number(@json((float) ($setting['pricePerWeight'] ?? 0)));
-            const PRODUCT_STORAGE_KEY = 'shahrpashProducts';
-            const PACK_STORAGE_KEY = 'packs';
+            const PRODUCT_STORAGE_KEY = 'nazpariProducts';
+            const PACK_STORAGE_KEY = 'nazpariPacks';
 
             const number = (value) => {
                 if (typeof value === 'string') {

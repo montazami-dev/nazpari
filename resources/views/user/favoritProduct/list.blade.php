@@ -1,4 +1,3 @@
-```blade
 @extends('admin.app.dashboard')
 
 @section('title', 'محصولات پسندیده من')
@@ -427,4 +426,3 @@
     </script>
 
 @endsection
-```
