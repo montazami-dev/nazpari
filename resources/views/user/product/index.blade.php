@@ -95,6 +95,7 @@
                 <section class="p-[18px] border-b border-[#e4e4e7]">
                     <div class="font-bold text-sm mb-[15px]">برند</div>
 
+                    @if(count($brands)>0)
                     <div class="w-full max-h-[220px] overflow-y-auto space-y-3" id="brandTree">
                         @foreach ($brands as $brand)
                             <a href="{{ route('brand.relatedProducts', $brand->id) }}"
@@ -114,6 +115,8 @@
                             </a>
                         @endforeach
                     </div>
+                    @endif
+
                 </section>
 
                 <section class="p-[18px] border-b border-[#e4e4e7]">

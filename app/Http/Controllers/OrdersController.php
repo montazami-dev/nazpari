@@ -921,26 +921,26 @@ class OrdersController extends Controller
                     'order_code' => '100' . $order->id,
                 ]);
 
-                $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-                curl_setopt($ch, CURLOPT_HTTPHEADER, [
-                    'Accept: application/json',
-                    'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
-                    'Content-Type: application/json'
-                ]);
-                $payload = [
-                    'code' => 'y07pqlYB1J',
-                    'attributes' => [
-                        'order_code' => '100' . $order->id,
-                    ],
-                    'recipient' => $phoneNumber,
-                    'line_number' => '50002178584000',
-                    'number_format' => 'english'
-                ];
-                curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-                $response = curl_exec($ch);
-                curl_close($ch);
+                // $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+                // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+                // curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                //     'Accept: application/json',
+                //     'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+                //     'Content-Type: application/json'
+                // ]);
+                // $payload = [
+                //     'code' => 'y07pqlYB1J',
+                //     'attributes' => [
+                //         'order_code' => '100' . $order->id,
+                //     ],
+                //     'recipient' => $phoneNumber,
+                //     'line_number' => '50002178584000',
+                //     'number_format' => 'english'
+                // ];
+                // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+                // $response = curl_exec($ch);
+                // curl_close($ch);
 
                 // اولین فیلد قیمتِ غیر null را برمی‌گرداند؛ صفر نیز مقدار معتبر است.
                 $readFirstNonNullPrice = static function ($model, array $fields) {
@@ -1476,34 +1476,34 @@ class OrdersController extends Controller
         if (isset($statusSettings[$request->status])) {
             $order->order_status_id = $statusSettings[$request->status]['status'];
 
-            $order_code = (int) $order->id;
+            // $order_code = (int) $order->id;
 
-            $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            // $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
 
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+            // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 
-            curl_setopt($ch, CURLOPT_HTTPHEADER, [
-                'Accept: application/json',
-                'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
-                'Content-Type: application/json'
-            ]);
+            // curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            //     'Accept: application/json',
+            //     'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+            //     'Content-Type: application/json'
+            // ]);
 
-            $payload = [
-                'code' => $statusSettings[$request->status]['pattern'],
-                'attributes' => [
-                    'order_code' => $order_code,
-                ],
-                'recipient' => $request->phoneNumber,
-                'line_number' => '50002178584000',
-                'number_format' => 'english'
-            ];
+            // $payload = [
+            //     'code' => $statusSettings[$request->status]['pattern'],
+            //     'attributes' => [
+            //         'order_code' => $order_code,
+            //     ],
+            //     'recipient' => $request->phoneNumber,
+            //     'line_number' => '50002178584000',
+            //     'number_format' => 'english'
+            // ];
 
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
 
-            $response = curl_exec($ch);
+            // $response = curl_exec($ch);
 
-            curl_close($ch);
+            // curl_close($ch);
         }
 
         // تغییر وضعیت سفارش
