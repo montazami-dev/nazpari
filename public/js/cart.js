@@ -1052,9 +1052,9 @@ if (orderBasket) {
                                         </div>
                                     ` : ''}
                                 <div class="w-full flex gap-2 group items-center justify-between rounded-full bg-[#fde6f1] p-1 text-[#16306c] transition-all duration-300 addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 sm:size-6 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-[#ec4899] text-white ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
                                     <input type="number" class="flex-1 min-w-0 bg-transparent text-sm text-center font-extrabold text-[#16306c] outline-none in-fa" readonly value="${prod.quantity}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer" data-state="-">-</button>
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="size-8 sm:size-6 shrink-0 flex justify-center items-center rounded-full text-lg font-bold transition active:scale-75 bg-white text-[#ec4899] cursor-pointer" data-state="-">-</button>
                                 </div>
                             </div>
                             <div class="text-left shrink-0">

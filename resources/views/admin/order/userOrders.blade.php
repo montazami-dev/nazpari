@@ -316,30 +316,28 @@
                                         class="px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap order-status-desktop"
                                         style="background: var(--ecommerce-primary-soft); color: {{ $order->state->color }};">{{ $order->state->title }}</span>
                             </td>
-                            @can('access',['list_order'])
-                                <td class="px-4 py-3">
-                                    <div class="flex items-center justify-end gap-1.5">
-                                        <button onclick="showItems(this, {{ $order->id }})"
-                                                class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap order-show-btn-desktop"
-                                                style="background: var(--ecommerce-bg); color: var(--ecommerce-text-secondary);"
-                                                title="مشاهده آیتم‌ها">
-                                            📋 آیتم‌ها
-                                        </button>
-                                        <button onclick="showInvoice(this, {{ $order->id }})"
-                                                class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap"
-                                                style="background: var(--ecommerce-primary-soft); color: var(--ecommerce-primary-dark); border: 1px solid var(--ecommerce-primary-muted);"
-                                                title="مشاهده فاکتور">
-                                            🧾 فاکتور
-                                        </button>
-                                        <button onclick="showReceipt(this, '{{ $order->receipt }}')"
-                                                class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap"
-                                                style="background: var(--ecommerce-bg); color: var(--ecommerce-text-secondary);"
-                                                title="مشاهده رسید">
-                                            🧾 رسید
-                                        </button>
-                                    </div>
-                                </td>
-                            @endcan
+                            <td class="px-4 py-3">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <button onclick="showItems(this, {{ $order->id }})"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap order-show-btn-desktop"
+                                            style="background: var(--ecommerce-bg); color: var(--ecommerce-text-secondary);"
+                                            title="مشاهده آیتم‌ها">
+                                        📋 آیتم‌ها
+                                    </button>
+                                    <button onclick="showInvoice(this, {{ $order->id }})"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap"
+                                            style="background: var(--ecommerce-primary-soft); color: var(--ecommerce-primary-dark); border: 1px solid var(--ecommerce-primary-muted);"
+                                            title="مشاهده فاکتور">
+                                        🧾 فاکتور
+                                    </button>
+                                    <button onclick="showReceipt(this, '{{ $order->receipt }}')"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium transition whitespace-nowrap"
+                                            style="background: var(--ecommerce-bg); color: var(--ecommerce-text-secondary);"
+                                            title="مشاهده رسید">
+                                        🧾 رسید
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     @endforeach
                 @endif

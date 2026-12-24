@@ -1591,6 +1591,7 @@ class ProductController extends Controller
         return view('user.product.index', [
             'categories' => $categories,
             'products' => $products,
+            'brands' => brand::all(),
             'cartCount' => 0,
             'setting' => homeSetting::document(),
         ]);
