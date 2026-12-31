@@ -161,96 +161,251 @@
     <main class="w-full overflow-x-clip text-[#16306c]">
 
         {{-- HERO SLIDER: ظاهر جدید نازپری؛ منطق فقط از اسلایدر app.js --}}
-        <section id="slider" aria-roledescription="carousel" aria-label="معرفی فروشگاه"
-            class="relative isolate h-[620px] touch-pan-y overflow-hidden bg-gradient-to-l from-[#e9d9f1] via-[#c4d6f5] to-[#b4cbf1] sm:h-[550px]">
-            <span class="pointer-events-none absolute right-[4%] top-28 h-4 w-7 rotate-45 rounded-[100%_0] bg-[#fdb4d0]"></span>
-            <span class="pointer-events-none absolute left-[60%] top-24 h-5 w-9 rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
-            <span class="pointer-events-none absolute left-[12%] top-[18%] h-3 w-6 -rotate-12 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
-            <span class="pointer-events-none absolute right-[18%] top-[35%] h-5 w-8 rotate-[65deg] rounded-[100%_0] bg-[#b4cbf1]/80"></span>
-            <span class="pointer-events-none absolute left-[42%] top-[48%] h-3 w-5 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/70"></span>
-            <span class="pointer-events-none absolute right-[8%] bottom-[22%] h-4 w-7 -rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
-            <span class="pointer-events-none absolute left-[22%] bottom-[15%] h-5 w-8 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
-            <span class="pointer-events-none absolute right-[38%] bottom-[12%] h-3 w-5 rotate-[25deg] rounded-[100%_0] bg-[#b4cbf1]/70"></span>
-            <span class="pointer-events-none absolute left-[75%] top-[12%] h-3 w-5 rotate-90 rounded-[100%_0] bg-[#fdb4d0]/60"></span>
-            <span class="pointer-events-none absolute left-[5%] bottom-[35%] h-4 w-7 rotate-12 rounded-[100%_0] bg-[#b4cbf1]/70"></span>
-            <article data-slide aria-label="اسلاید 1 از ۳"
-                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+@php
+    $sliders = $setting['homeSlider'] ?? [];
+
+    if (is_string($sliders)) {
+        $sliders = json_decode($sliders, true) ?? [];
+    }
+
+    if (!is_array($sliders)) {
+        $sliders = [];
+    }
+@endphp
+
+<section id="slider" aria-roledescription="carousel" aria-label="معرفی فروشگاه"
+    class="relative isolate h-[620px] touch-pan-y overflow-hidden bg-gradient-to-l from-[#e9d9f1] via-[#c4d6f5] to-[#b4cbf1] sm:h-[550px]">
+
+    {{-- تزئینات پس‌زمینه --}}
+    <span class="pointer-events-none absolute right-[4%] top-28 h-4 w-7 rotate-45 rounded-[100%_0] bg-[#fdb4d0]"></span>
+    <span class="pointer-events-none absolute left-[60%] top-24 h-5 w-9 rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
+    <span class="pointer-events-none absolute left-[12%] top-[18%] h-3 w-6 -rotate-12 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
+    <span class="pointer-events-none absolute right-[18%] top-[35%] h-5 w-8 rotate-[65deg] rounded-[100%_0] bg-[#b4cbf1]/80"></span>
+    <span class="pointer-events-none absolute left-[42%] top-[48%] h-3 w-5 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/70"></span>
+    <span class="pointer-events-none absolute right-[8%] bottom-[22%] h-4 w-7 -rotate-12 rounded-[100%_0] bg-[#b4cbf1]"></span>
+    <span class="pointer-events-none absolute left-[22%] bottom-[15%] h-5 w-8 rotate-45 rounded-[100%_0] bg-[#fdb4d0]/80"></span>
+    <span class="pointer-events-none absolute right-[38%] bottom-[12%] h-3 w-5 rotate-[25deg] rounded-[100%_0] bg-[#b4cbf1]/70"></span>
+    <span class="pointer-events-none absolute left-[75%] top-[12%] h-3 w-5 rotate-90 rounded-[100%_0] bg-[#fdb4d0]/60"></span>
+    <span class="pointer-events-none absolute left-[5%] bottom-[35%] h-4 w-7 rotate-12 rounded-[100%_0] bg-[#b4cbf1]/70"></span>
+
+    @if(count($sliders) > 0)
+
+        {{-- اسلایدر داینامیک --}}
+        @foreach($sliders as $index => $slider)
+
+            <article data-slide
+                aria-label="اسلاید {{ $index + 1 }} از {{ count($sliders) }}"
+                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100"
+                @if($index == 0) data-active @endif>
+
                 <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
-                    <img src="{{ asset('img/banner/slide1.webp') }}" alt="عطر و ادکلن"
-                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+
+                    @if(!empty($slider['image']))
+                        <img src="{{ asset('storage/' . $slider['image']) }}"
+                            alt="{{ $slider['title1'] ?? '' }}"
+                            class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+                    @endif
+
                 </div>
+
                 <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+
                     <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+
                         <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
                             <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
-                            رایحه‌ای که می‌ماند
+                            {{ $slider['title1'] ?? '' }}
                             <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
                         </p>
-                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">عطر و ادکلن</h2>
-                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">امضای خوش‌بوی خودت را پیدا کن</p>
-                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
-                           مشاهده محصول
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-            <article data-slide aria-label="اسلاید ۲ از ۳"
-                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
-                <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
-                    <img src="{{ asset('img/banner/slide2.webp') }}" alt="عطر و ادکلن"
-                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
-                </div>
-                <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
-                    <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
-                        <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
-                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
-                            لوازم آرایشی
-                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+
+                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">
+                            {{ $slider['title2'] ?? '' }}
+                        </h2>
+
+                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">
+                            {{ $slider['subtitle'] ?? '' }}
                         </p>
-                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">میکاپ و زیبایی</h2>
-                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">زیباییتو بسپر به نازپری</p>
-                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
-                            دیدن محصول
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-                        </a>
+
+                        @if(!empty($slider['button_title']))
+                            <a href="{{ $slider['button_link'] ?? '#' }}"
+                                class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+
+                                {{ $slider['button_title'] }}
+
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 12H5m6-6-6 6 6 6"/>
+                                </svg>
+
+                            </a>
+                        @endif
+
                     </div>
                 </div>
             </article>
 
-            <article data-slide aria-label="اسلاید ۳ از ۳"
-                class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
-                <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
-                    <img src="{{ asset('img/banner/slide3.webp') }}" alt="هدیه‌های زیبایی"
-                        class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
-                </div>
-                <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
-                    <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
-                        <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
-                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
-                            برای خودت یا عزیزانت
-                            <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
-                        </p>
-                        <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">هدیه‌های دوست‌داشتنی</h2>
-                        <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">با نازپری، زیبایی هدیه بده</p>
-                        <a  href="{{ route('product.index') }}" class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
-                           مشاهده محصول
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
+        @endforeach
 
-            <button type="button" data-prev aria-label="اسلاید قبلی"
-                class="absolute right-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-            <button type="button" data-next aria-label="اسلاید بعدی"
-                class="absolute left-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
-            </button>
-            <div data-dots class="absolute inset-x-0 bottom-7 z-10 flex justify-center gap-2"></div>
-        </section>
+    @else
+
+        {{-- اسلایدر استاتیک اول --}}
+        <article data-slide aria-label="اسلاید 1 از ۳"
+            class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100"
+            data-active>
+
+            <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+
+                <img src="{{ asset('img/banner/slide1.webp') }}" alt="عطر و ادکلن"
+                    class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+
+            </div>
+
+            <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+
+                <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+
+                    <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        رایحه‌ای که می‌ماند
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                    </p>
+
+                    <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">
+                        عطر و ادکلن
+                    </h2>
+
+                    <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">
+                        امضای خوش‌بوی خودت را پیدا کن
+                    </p>
+
+                    <a href="{{ route('product.index') }}"
+                        class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+
+                        مشاهده محصول
+
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5m6-6-6 6 6 6"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+            </div>
+        </article>
+
+        {{-- اسلایدر استاتیک دوم --}}
+        <article data-slide aria-label="اسلاید ۲ از ۳"
+            class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+
+            <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+
+                <img src="{{ asset('img/banner/slide2.webp') }}" alt="عطر و ادکلن"
+                    class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+
+            </div>
+
+            <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+
+                <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+
+                    <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        لوازم آرایشی
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                    </p>
+
+                    <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">
+                        میکاپ و زیبایی
+                    </h2>
+
+                    <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">
+                        زیباییتو بسپر به نازپری
+                    </p>
+
+                    <a href="{{ route('product.index') }}"
+                        class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+
+                        دیدن محصول
+
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5m6-6-6 6 6 6"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+            </div>
+        </article>
+
+        {{-- اسلایدر استاتیک سوم --}}
+        <article data-slide aria-label="اسلاید ۳ از ۳"
+            class="group invisible absolute inset-0 opacity-0 transition-all duration-700 data-[active]:visible data-[active]:opacity-100">
+
+            <div class="absolute inset-x-0 top-20 md:top-10 flex h-[300px] items-center justify-center md:inset-y-0 md:left-[5%] md:right-auto md:h-auto md:w-1/2">
+
+                <img src="{{ asset('img/banner/slide3.webp') }}" alt="هدیه‌های زیبایی"
+                    class="h-full max-h-150 w-full object-contain [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]">
+
+            </div>
+
+            <div class="absolute inset-x-0 bottom-14 px-5 text-center md:inset-y-0 md:left-auto md:right-0 md:flex md:w-[45%] md:flex-col md:items-center md:justify-center md:pt-12 lg:pr-8">
+
+                <div class="translate-y-5 transition duration-700 delay-200 group-data-[active]:translate-y-0">
+
+                    <p class="flex items-center justify-center gap-3 text-sm font-medium text-[#ec4899] md:text-lg">
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                        برای خودت یا عزیزانت
+                        <span class="h-px w-8 bg-[#ec4899]/50 lg:w-14"></span>
+                    </p>
+
+                    <h2 class="my-3 text-3xl font-black text-[#16306c] md:my-6 lg:text-5xl">
+                        هدیه‌های دوست‌داشتنی
+                    </h2>
+
+                    <p class="mb-5 text-base font-medium md:mb-7 md:text-xl">
+                        با نازپری، زیبایی هدیه بده
+                    </p>
+
+                    <a href="{{ route('product.index') }}"
+                        class="inline-flex items-center gap-3 rounded-full bg-[#fdb4d0] px-7 py-3 text-sm font-bold text-[#16306c] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ec4899] hover:text-white">
+
+                        مشاهده محصول
+
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5m6-6-6 6 6 6"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+            </div>
+        </article>
+
+    @endif
+
+    {{-- دکمه قبلی --}}
+    <button type="button" data-prev aria-label="اسلاید قبلی"
+        class="absolute right-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
+
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 5 7 7-7 7"/>
+        </svg>
+
+    </button>
+
+    {{-- دکمه بعدی --}}
+    <button type="button" data-next aria-label="اسلاید بعدی"
+        class="absolute left-3 top-[45%] z-10 hidden h-10 w-10 place-items-center rounded-full bg-white/80 text-[#16306c] shadow transition hover:bg-white hover:text-[#ec4899] md:grid">
+
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 5-7 7 7 7"/>
+        </svg>
+
+    </button>
+
+    {{-- نقطه‌های اسلایدر --}}
+    <div data-dots class="absolute inset-x-0 bottom-7 z-10 flex justify-center gap-2"></div>
+
+</section>
 
 
 
@@ -808,22 +963,91 @@
     </section>
 @endif
 
+
+
+
+
         {{-- PROMOTIONAL BANNER + SERVICE BENEFITS (new homepage visual) --}}
-        <section data-reveal class="relative mx-auto my-10 flex w-11/12 flex-col overflow-hidden rounded-3xl bg-[#bdd1f3] shadow-lg md:min-h-44 md:flex-row">
-            <img src="{{ asset('img/banner/banner.jpg') }}" alt="پیشنهادهای زیبایی نازپری" loading="lazy"
-                class="h-40 w-full object-cover md:h-auto md:w-[42%] md:[mask-image:linear-gradient(to_left,black_0%,black_55%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_left,black_0%,black_55%,transparent_100%)]">
-            <div class="flex flex-1 items-center justify-center p-6 text-center">
-                <div>
-                    <h2 class="text-2xl font-black text-[#16306c] md:text-3xl">تجربه خریدی لذت‌بخش</h2>
-                    <p class="my-3 text-sm text-[#16306c] md:text-base">با نازپری، زیبایی رو به خودت هدیه بده!</p>
-                    <a href="{{ route('aboutUs.clientList') }}"
-                        class="inline-flex items-center gap-2 rounded-full bg-[#16306c] px-7 py-3 text-xs font-bold text-white transition hover:bg-[#ec4899]">
-                        مشاهده راهنمای خرید
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
+<section data-reveal
+    class="relative mx-auto my-10 flex w-11/12 flex-col overflow-hidden rounded-3xl bg-[#bdd1f3] shadow-lg md:min-h-44 md:flex-row">
+
+    @if($setting['secondBanner'])
+        <img
+            src="{{ asset('storage/'.$setting['secondBanner']) }}"
+            @if($setting['secondBannerTitle'])
+                alt="{{ $setting['secondBannerTitle'] }}"
+            @else
+                alt="پیشنهادهای زیبایی نازپری"
+            @endif
+            loading="lazy"
+            class="h-48 w-full shrink-0 object-cover
+            [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]
+            [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]
+            md:h-44 md:w-[42%] md:max-w-[42%]
+            md:[mask-image:linear-gradient(to_left,black_0%,black_65%,transparent_100%)]
+            md:[-webkit-mask-image:linear-gradient(to_left,black_0%,black_65%,transparent_100%)]"
+        >
+    @else
+        <img
+            src="{{ asset('img/banner/banner.jpg') }}"
+            alt="پیشنهادهای زیبایی نازپری"
+            loading="lazy"
+            class="h-48 w-full shrink-0 object-cover
+            [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]
+            [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)]
+            md:h-44 md:w-[42%] md:max-w-[42%]
+            md:[mask-image:linear-gradient(to_left,black_0%,black_65%,transparent_100%)]
+            md:[-webkit-mask-image:linear-gradient(to_left,black_0%,black_65%,transparent_100%)]"
+        >
+    @endif
+
+    <div class="flex min-w-0 flex-1 items-center justify-center p-6 text-center">
+        <div>
+
+            @if($setting['secondBannerTitle'])
+                <h2 class="text-2xl font-black text-[#16306c] md:text-3xl">
+                    {{ $setting['secondBannerTitle'] }}
+                </h2>
+            @else
+                <h2 class="text-2xl font-black text-[#16306c] md:text-3xl">
+                    تجربه خریدی لذت‌بخش
+                </h2>
+            @endif
+
+            @if($setting['secondBannerSubtitle'])
+                <p class="my-3 text-sm text-[#16306c] md:text-base">
+                    {{ $setting['secondBannerSubtitle'] }}
+                </p>
+            @else
+                <p class="my-3 text-sm text-[#16306c] md:text-base">
+                    با نازپری، زیبایی رو به خودت هدیه بده!
+                </p>
+            @endif
+
+            <a
+                @if($setting['secondBannerButtonLink'])
+                    href="{{ url($setting['secondBannerButtonLink']) }}"
+                @else
+                    href="{{ route('aboutUs.clientList') }}"
+                @endif
+                class="inline-flex items-center gap-2 rounded-full bg-[#16306c] px-7 py-3 text-xs font-bold text-white transition hover:bg-[#ec4899]"
+            >
+                @if($setting['secondBannerButton'])
+                    {{ $setting['secondBannerButton'] }}
+                @else
+                    مشاهده راهنمای خرید
+                @endif
+
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5m6-6-6 6 6 6"/>
+                </svg>
+            </a>
+
+        </div>
+    </div>
+
+</section>
 
 
         {{-- CUSTOMER REVIEWS --}}
