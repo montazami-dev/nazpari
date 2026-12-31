@@ -4,6 +4,7 @@ namespace App\classes;
 use App\Models\setting;
 use App\Models\staticUser;
 use Log;
+use Illuminate\Support\Facades\Storage;
 
 class homeSetting{
     public static function all(){
@@ -100,6 +101,8 @@ class homeSetting{
         $contactUsPhoneNumber = setting::where('meta_key', 'contactUsPhoneNumber')->first();
         $contactUsEmail = setting::where('meta_key', 'contactUsEmail')->first();
         
+        $homeSlider = setting::where('meta_key', 'homeSlider')->first();
+        
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['heroBanner'] = $heroBanner ? $heroBanner->meta_value : null;
         $setting['heroTitle'] = $heroTitle ? $heroTitle->meta_value : null;
@@ -193,6 +196,8 @@ class homeSetting{
         $setting['contactUsPhoneNumber'] = $contactUsPhoneNumber ? $contactUsPhoneNumber->meta_value : null;
         $setting['contactUsEmail'] = $contactUsEmail ? $contactUsEmail->meta_value : null;
         
+        $setting['homeSlider'] = $homeSlider ? $homeSlider->meta_value : null;
+
         return $setting;
     }
     public static function document(){
@@ -238,6 +243,8 @@ class homeSetting{
         $contactUsSubTitle = setting::where('meta_key', 'contactUsSubTitle')->first();
         $contactUsPhoneNumber = setting::where('meta_key', 'contactUsPhoneNumber')->first();
         $contactUsEmail = setting::where('meta_key', 'contactUsEmail')->first();
+        
+        $homeSlider = setting::where('meta_key', 'homeSlider')->first();
 
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
@@ -280,6 +287,8 @@ class homeSetting{
         $setting['contactUsSubTitle'] = $contactUsSubTitle ? $contactUsSubTitle->meta_value : null;
         $setting['contactUsPhoneNumber'] = $contactUsPhoneNumber ? $contactUsPhoneNumber->meta_value : null;
         $setting['contactUsEmail'] = $contactUsEmail ? $contactUsEmail->meta_value : null;
+
+        $setting['homeSlider'] = $homeSlider ? $homeSlider->meta_value : null;
         
         return $setting;
     }

@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use DB;
 use Log;
+use Illuminate\Support\Facades\Storage;
+
 class SettingController extends Controller
 {
     private function resolveDefaultVariant(array $nodes): array
@@ -178,6 +180,84 @@ class SettingController extends Controller
         return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
+    public function createSlider()
+    {
+        $homeSlider = setting::where('meta_key', 'homeSlider')->first();
+
+        $sliders = $homeSlider
+            ? json_decode($homeSlider->meta_value, true)
+            : [];
+
+        $setting = homeSetting::document();
+
+        return view('admin.setting.slider', [
+            'setting' => $setting,
+            'homeSlider' => $homeSlider,
+            'sliders' => $sliders,
+        ]);
+    }
+
+    public function storeSlider(Request $request)
+    {
+        // dd($request->all());
+        // اسلایدرهای قبلی
+        $oldSetting = setting::where('meta_key', 'homeSlider')->first();
+
+        $oldSliders = $oldSetting ? json_decode($oldSetting->meta_value, true) : [];
+
+        $sliders = [];
+
+        foreach ($request->homeSlider ?? [] as $slider) {
+
+            // عکس قبلی
+            $image = $slider['old_image'] ?? null;
+
+            // اگر عکس جدید انتخاب شده بود
+            if (isset($slider['image']) && $slider['image']->isValid()) {
+
+                $name = time() . '_' . $slider['image']->getClientOriginalName();
+
+                $image = $slider['image']->storeAs('settings', $name, 'public');
+            }
+
+            $sliders[] = [
+                'image' => $image,
+                'title1' => $slider['title1'] ?? '',
+                'title2' => $slider['title2'] ?? '',
+                'subtitle' => $slider['subtitle'] ?? '',
+                'button_title' => $slider['button_title'] ?? '',
+                'button_link' => $slider['button_link'] ?? '',
+            ];
+        }
+
+        // عکس‌های اسلایدرهای جدید
+        $newImages = [];
+
+        foreach ($sliders as $slider) {
+            if (!empty($slider['image'])) {
+                $newImages[] = $slider['image'];
+            }
+        }
+
+        // حذف عکس‌هایی که دیگر استفاده نمی‌شوند
+        foreach ($oldSliders as $slider) {
+
+            if (
+                !empty($slider['image']) &&
+                !in_array($slider['image'], $newImages)
+            ) {
+                Storage::disk('public')->delete($slider['image']);
+            }
+        }
+
+        // ذخیره اطلاعات جدید
+        $result = setting::updateOrCreate(
+            ['meta_key' => 'homeSlider'],
+            ['meta_value' => json_encode($sliders, JSON_UNESCAPED_UNICODE)]
+        );
+        return redirect()->back()->with('success', 'اسلایدرها با موفقیت ذخیره شدند');
+    }
+
     public function bannerSettings()
     {
         $topBanner = setting::where('meta_key', 'topBanner')->first();
@@ -187,13 +267,7 @@ class SettingController extends Controller
         $secondBannerSubtitle = setting::where('meta_key', 'secondBannerSubtitle')->first();
         $secondBannerButton = setting::where('meta_key', 'secondBannerButton')->first();
         $secondBannerButtonLink = setting::where('meta_key', 'secondBannerButtonLink')->first();
-        $rightBanner = setting::where('meta_key', 'rightBanner')->first();
-        $rightBannerLink = setting::where('meta_key', 'rightBannerLink')->first();
-        $leftBanner = setting::where('meta_key', 'leftBanner')->first();
-        $leftBannerTitle = setting::where('meta_key', 'leftBannerTitle')->first();
-        $leftBannerSubtitle = setting::where('meta_key', 'leftBannerSubtitle')->first();
-        $leftBannerButton = setting::where('meta_key', 'leftBannerButton')->first();
-        $leftBannerButtonLink = setting::where('meta_key', 'leftBannerButtonLink')->first();
+
 
         $setting = homeSetting::document();
         return view('admin.setting.banner', [
@@ -205,31 +279,144 @@ class SettingController extends Controller
             'secondBannerSubtitle' => $secondBannerSubtitle,
             'secondBannerButton' => $secondBannerButton,
             'secondBannerButtonLink' => $secondBannerButtonLink,
-            'rightBanner' => $rightBanner,
-            'rightBannerLink' => $rightBannerLink,
-            'leftBanner' => $leftBanner,
-            'leftBannerTitle' => $leftBannerTitle,
-            'leftBannerSubtitle' => $leftBannerSubtitle,
-            'leftBannerButton' => $leftBannerButton,
-            'leftBannerButtonLink' => $leftBannerButtonLink,
+
         ]);
     }
-
     public function storeBanners(Request $request)
     {
-        $settings = $request->setting;
-        foreach ($settings as $key => $value) {
-            if ($key == 'topBanner' || $key == 'secondBanner' || $key == 'rightBanner' || $key == 'leftBanner') {
-                $name = $value->getClientOriginalName();
-                $fullName = time() . '_' . $name;
-                $path = $value->storeAs('settings', $fullName, 'public');
-                $value = $path;
-            }
-            $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
-        }
-        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
-    }
+        $settings = $request->setting ?? [];
 
+        // =========================
+        // بنر اول
+        // =========================
+
+        $topBanner = $settings['topBanner'] ?? null;
+        $topBannerLink = $settings['topBannerLink'] ?? null;
+
+        $oldTopBanner = setting::where('meta_key', 'topBanner')->first();
+
+        // اگر عکس جدید انتخاب شده باشد
+        if ($request->hasFile('setting.topBanner')) {
+
+            if ($oldTopBanner && $oldTopBanner->meta_value) {
+                \Storage::disk('public')->delete($oldTopBanner->meta_value);
+            }
+
+            $name = time() . '_' . $topBanner->getClientOriginalName();
+
+            $topBanner = $topBanner->storeAs('settings', $name, 'public');
+
+        } else {
+            $topBanner = $oldTopBanner->meta_value ?? null;
+        }
+
+        // اگر عکس یا لینک بنر اول خالی باشد، کل بنر حذف شود
+        if (!$topBanner || !$topBannerLink) {
+
+            if ($oldTopBanner && $oldTopBanner->meta_value) {
+                \Storage::disk('public')->delete($oldTopBanner->meta_value);
+            }
+
+            setting::whereIn('meta_key', [
+                'topBanner',
+                'topBannerLink'
+            ])->delete();
+
+        } else {
+
+            setting::upsert([
+                [
+                    'meta_key' => 'topBanner',
+                    'meta_value' => $topBanner
+                ],
+                [
+                    'meta_key' => 'topBannerLink',
+                    'meta_value' => $topBannerLink
+                ]
+            ], ['meta_key'], ['meta_value']);
+        }
+
+
+        // =========================
+        // بنر دوم
+        // =========================
+
+        $secondBanner = $settings['secondBanner'] ?? null;
+
+        $secondBannerTitle = $settings['secondBannerTitle'] ?? null;
+        $secondBannerSubtitle = $settings['secondBannerSubtitle'] ?? null;
+        $secondBannerButton = $settings['secondBannerButton'] ?? null;
+        $secondBannerButtonLink = $settings['secondBannerButtonLink'] ?? null;
+
+        $oldSecondBanner = setting::where('meta_key', 'secondBanner')->first();
+
+        // اگر عکس جدید انتخاب شده باشد
+        if ($request->hasFile('setting.secondBanner')) {
+
+            if ($oldSecondBanner && $oldSecondBanner->meta_value) {
+                \Storage::disk('public')->delete($oldSecondBanner->meta_value);
+            }
+
+            $name = time() . '_' . $secondBanner->getClientOriginalName();
+
+            $secondBanner = $secondBanner->storeAs('settings', $name, 'public');
+
+        } else {
+            $secondBanner = $oldSecondBanner->meta_value ?? null;
+        }
+
+        // بررسی کامل بودن اطلاعات بنر دوم
+        if (
+            !$secondBanner ||
+            !$secondBannerTitle ||
+            !$secondBannerSubtitle ||
+            !$secondBannerButton ||
+            !$secondBannerButtonLink
+        ) {
+
+            if ($oldSecondBanner && $oldSecondBanner->meta_value) {
+                \Storage::disk('public')->delete($oldSecondBanner->meta_value);
+            }
+
+            setting::whereIn('meta_key', [
+                'secondBanner',
+                'secondBannerTitle',
+                'secondBannerSubtitle',
+                'secondBannerButton',
+                'secondBannerButtonLink'
+            ])->delete();
+
+        } else {
+
+            setting::upsert([
+                [
+                    'meta_key' => 'secondBanner',
+                    'meta_value' => $secondBanner
+                ],
+                [
+                    'meta_key' => 'secondBannerTitle',
+                    'meta_value' => $secondBannerTitle
+                ],
+                [
+                    'meta_key' => 'secondBannerSubtitle',
+                    'meta_value' => $secondBannerSubtitle
+                ],
+                [
+                    'meta_key' => 'secondBannerButton',
+                    'meta_value' => $secondBannerButton
+                ],
+                [
+                    'meta_key' => 'secondBannerButtonLink',
+                    'meta_value' => $secondBannerButtonLink
+                ]
+            ], ['meta_key'], ['meta_value']);
+        }
+
+        return redirect()->back()->with(
+            'success',
+            'اطلاعات بنرها با موفقیت ثبت شدند'
+        );
+    }
     public function cardSettings()
     {
         $twoCardsRightTitle = setting::where('meta_key', 'twoCardsRightTitle')->first();
